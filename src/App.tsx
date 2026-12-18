@@ -1,15 +1,23 @@
-import { ChangeEvent, FormEvent, MouseEvent, useEffect, useState } from 'react';
+import { ChangeEvent, FormEvent, MouseEvent, useState } from 'react';
 import { supabase } from '@/lib/supabase';
 import {
-  ArrowRight,
+  BadgeCheck,
+  CalendarCheck,
   Check,
-  Clock3,
+  ChevronDown,
+  ClipboardList,
+  Compass,
+  FileText,
+  Layers,
+  Megaphone,
   MessageCircle,
   Phone,
+  Play,
   Send,
   Smartphone,
-  ShieldCheck,
-  X,
+  Sparkles,
+  Target,
+  Users,
 } from 'lucide-react';
 
 type ContactMethod = 'max' | 'telegram' | 'whatsapp' | 'call';
@@ -20,102 +28,80 @@ type ContactFormData = {
   comment: string;
 };
 
-const heroImage = '/Задумчивыи_взгляд_у_окна_в_дождь_(1).png';
-const spaceImage =
-  'https://images.pexels.com/photos/10496905/pexels-photo-10496905.jpeg?auto=compress&cs=tinysrgb&h=900&w=1200';
-const closingImage =
-  'https://images.pexels.com/photos/5790917/pexels-photo-5790917.jpeg?auto=compress&cs=tinysrgb&h=900&w=1200';
-
-const telegramUrl = 'https://t.me/prostranstvo_psihologii';
-const maxUrl = 'https://max.ru/u/f9LHodD0cOIKokIuWjhsXc-0eFyenee1irAqLiCcWJU3FF1zKLVIGgjhuHE';
+const heroImage =
+  'https://images.pexels.com/photos/7698738/pexels-photo-7698738.jpeg?auto=compress&cs=tinysrgb&h=1050&w=780';
 
 const painPoints = [
-  'Постоянно прокручиваете в голове мысли об измене',
-  'Не можете снова доверять партнёру',
-  'Не знаете, простить измену или уйти',
-  'Испытываете обиду, злость и душевную боль',
-  'Сомневаетесь в себе и своей привлекательности',
-  'Не представляете, как жить дальше',
+  'Клиенты заканчивают терапию, а новые не приходят.',
+  'Сарафанное радио работает непредсказуемо.',
+  'Ведение социальных сетей не приносит желаемого количества клиентов.',
+  'Запуск рекламы не оправдывает ожиданий.',
+  'Непонятно, в какие источники продвижения стоит вкладывать деньги.',
 ];
 
-const supportPoints = [
-  'Справиться с душевной болью и тревогой',
-  'Разобраться в своих чувствах и переживаниях',
-  'Понять, почему так трудно отпустить произошедшего',
-  'Справиться с обидой и навязчивыми мыслями',
-  'Восстановить самооценку и уверенность в себе',
-  'Понять, как жить дальше — вместе или отдельно',
+const helpPoints = [
+  { icon: Compass, text: 'Определить перспективные психологические запросы для продвижения.' },
+  { icon: Target, text: 'Подобрать подходящие платные и бесплатные источники привлечения клиентов.' },
+  { icon: FileText, text: 'Создать рекламные материалы, посадочные страницы и воронки.' },
+  { icon: Megaphone, text: 'Организовать привлечение клиентов на платные консультации.' },
+  { icon: Layers, text: 'Выстроить систему продвижения, которой вы сможете управлять в дальнейшем.' },
 ];
 
-const steps = [
+const faqItems: { question: string; answer: string }[] = [
   {
-    title: 'Рассказываете о ситуации',
-    text: 'Вы рассказываете о том, что произошло и что вас сейчас беспокоит.',
+    question: 'Можно ли привлекать клиентов, если у меня нет социальных сетей и сайта?',
+    answer:
+      'Да. Мы можем использовать мои действующие психологические сообщества и посадочные страницы, через которые я организую привлечение клиентов и передачу заявок на платные консультации.',
   },
   {
-    title: 'Разбираетесь в причинах',
-    text: 'Вместе с психологом разбираетесь в своих чувствах и переживаниях.',
+    question: 'Какой бюджет необходим для привлечения клиентов?',
+    answer:
+      'Бюджет зависит от вашей специализации, выбранных источников продвижения и желаемого количества клиентов. Подходящий вариант определим на индивидуальном разборе.',
   },
   {
-    title: 'Определяете, что мешает',
-    text: 'Определяете, что мешает справиться с болью и двигаться дальше.',
+    question: 'С какими психологическими запросами вы работаете?',
+    answer:
+      'На бесплатном разборе определим, какие запросы соответствуют вашей специализации и насколько перспективно использовать их для привлечения клиентов.',
   },
   {
-    title: 'Намечаете шаги',
-    text: 'Намечаете дальнейшие шаги для эмоционального восстановления.',
+    question: 'Можно ли привлекать клиентов без платной рекламы?',
+    answer: 'Да. Можно использовать Reels, контент и воронки привлечения через социальные сети.',
+  },
+  {
+    question: 'Когда я смогу получить первых клиентов?',
+    answer:
+      'Сроки зависят от выбранного способа продвижения, спроса на психологические услуги и готовности необходимых ресурсов.',
+  },
+  {
+    question: 'Гарантируете ли вы привлечение 10 клиентов за 30 дней?',
+    answer:
+      'Привлечение 10 клиентов в длительную терапию за 30 дней — целевой результат работы. Возможность его достижения зависит от специализации, бюджета, спроса и конверсии первичных консультаций в длительную терапию. Эти условия обсуждаются индивидуально.',
+  },
+  {
+    question: 'Сколько стоит сотрудничество с вами?',
+    answer:
+      'Стоимость зависит от выбранного формата сотрудничества и объёма необходимых работ. Подходящий вариант обсудим на бесплатном разборе.',
+  },
+  {
+    question: 'Смогу ли я самостоятельно привлекать клиентов после завершения сотрудничества?',
+    answer:
+      'Да. При работе через ваши собственные ресурсы мы можем выстроить систему продвижения, которой вы сможете управлять самостоятельно.',
   },
 ];
 
-const bookingSteps = [
-  {
-    number: '01',
-    title: 'Оставьте заявку',
-    text: 'Нажмите на кнопку записи и выберите удобный способ связаться.',
-  },
-  {
-    number: '02',
-    title: 'Выберите время',
-    text: 'Мы согласуем день и время онлайн-встречи, подходящие вашему ритму.',
-  },
-  {
-    number: '03',
-    title: 'Встречайтесь',
-    text: 'Получите ссылку на консультацию и приходите в спокойное, безопасное пространство.',
-  },
-];
+const thankYouImage = '/Задумчивыи_взгляд_у_окна_в_дождь_(1).png';
+const lotusImage = '/Зеленыи_профиль_с_цветком_лотоса.png';
 
-function Logo() {
+function FaqItem({ question, answer }: { question: string; answer: string }) {
+  const [isOpen, setIsOpen] = useState(false);
+
   return (
-    <a className="brand" href="#top" aria-label="Пространство психологии">
-      <span className="brand-mark">
-        <img src="/Зеленыи_профиль_с_цветком_лотоса.png" alt="Логотип Пространство психологии" />
-      </span>
-      <span className="brand-copy">
-        <strong>Пространство психологии</strong>
-        <small>Психологическое сообщество</small>
-      </span>
-    </a>
-  );
-}
-
-function BookingButton({ onOpen }: { onOpen: () => void }) {
-  return (
-    <button className="button button-primary" type="button" onClick={onOpen}>
-      Записаться на консультацию
-      <ArrowRight size={16} strokeWidth={1.8} />
-    </button>
-  );
-}
-
-function MessengerButtons({ compact = false }: { compact?: boolean }) {
-  return (
-    <div className="messenger-buttons">
-      <a className="messenger-button messenger-button--telegram" href={telegramUrl} target="_blank" rel="noopener noreferrer">
-        <Send size={15} /> {compact ? 'Telegram' : 'Написать в Telegram'}
-      </a>
-      <a className="messenger-button messenger-button--max" href={maxUrl} target="_blank" rel="noopener noreferrer">
-        <MessageCircle size={15} /> {compact ? 'MAX' : 'Написать в MAX'}
-      </a>
+    <div className={`faq-item${isOpen ? ' is-open' : ''}`}>
+      <button className="faq-question" type="button" aria-expanded={isOpen} onClick={() => setIsOpen((v) => !v)}>
+        <span>{question}</span>
+        <ChevronDown size={20} strokeWidth={1.8} />
+      </button>
+      {isOpen && <p className="faq-answer">{answer}</p>}
     </div>
   );
 }
@@ -192,11 +178,13 @@ function ContactForm({ onClose, onSubmitted }: { onClose: () => void; onSubmitte
     <div className="modal-backdrop" role="presentation" onMouseDown={handleBackdropMouseDown}>
       <section className="contact-modal" role="dialog" aria-modal="true" aria-labelledby="contact-form-title">
         <button className="modal-close" type="button" onClick={onClose} aria-label="Закрыть форму">
-          <X size={22} strokeWidth={1.7} />
+          <ChevronDown size={22} strokeWidth={1.7} />
         </button>
-        <p className="eyebrow">Онлайн-консультация</p>
-        <h2 id="contact-form-title">Запись на консультацию</h2>
-        <p className="modal-intro">Оставьте заявку — мы свяжемся с вами и подберём удобное время. Стоимость первой консультации — <strong>1 500 ₽</strong>, 60 минут, онлайн.</p>
+        <p className="eyebrow">Бесплатный разбор</p>
+        <h2 id="contact-form-title">Запись на бесплатный разбор</h2>
+        <p className="modal-intro">
+          Оставьте заявку — обсудим вашу ситуацию и способы привлечения клиентов. Стоимость — <strong>бесплатно</strong>.
+        </p>
         <form onSubmit={handleSubmit}>
           <fieldset className="contact-fieldset">
             <legend>Как с вами связаться?</legend>
@@ -212,9 +200,9 @@ function ContactForm({ onClose, onSubmitted }: { onClose: () => void; onSubmitte
           <label className="form-label" htmlFor="contact-phone">Номер телефона</label>
           <input id="contact-phone" name="phone" type="tel" placeholder="+7 900 000-00-00" value={formData.phone} onChange={handlePhoneChange} required />
           <label className="form-label" htmlFor="contact-comment">Комментарий <span>(необязательно)</span></label>
-          <textarea id="contact-comment" name="comment" placeholder="Например, кратко о том, что вас беспокоит или в какое время удобно связаться" value={formData.comment} onChange={handleCommentChange} rows={4} />
+          <textarea id="contact-comment" name="comment" placeholder="Например, кратко о вашей практике или в какое время удобно связаться" value={formData.comment} onChange={handleCommentChange} rows={4} />
           {submitError && <p className="form-error" role="alert">{submitError}</p>}
-          <button className="button button-primary form-submit" type="submit" disabled={isSubmitting} aria-busy={isSubmitting}>Записаться на консультацию <ArrowRight size={17} /></button>
+          <button className="button button-primary form-submit" type="submit" disabled={isSubmitting} aria-busy={isSubmitting}>Записаться на бесплатный разбор <Send size={16} /></button>
         </form>
       </section>
     </div>
@@ -228,33 +216,30 @@ function ThankYouPage({ onBack }: { onBack: () => void }) {
         <span className="thank-you-mark"><Check size={28} /></span>
         <p className="eyebrow">Заявка отправлена</p>
         <h1>Спасибо за доверие</h1>
-        <p>Мы получили вашу заявку и свяжемся с вами, чтобы подобрать удобное время консультации.</p>
+        <p>Мы получили вашу заявку и свяжемся с вами, чтобы подобрать удобное время бесплатного разбора.</p>
         <button className="button button-primary" type="button" onClick={onBack}>Вернуться к странице</button>
       </div>
     </main>
   );
 }
 
+function VideoTestimonial({ title }: { title: string }) {
+  return (
+    <figure className="video-card">
+      <div className="video-frame" role="group" aria-label={`Видеоотзыв: ${title}`}>
+        <video preload="metadata" controls playsInline>
+          <track kind="captions" />
+        </video>
+        <span className="video-play" aria-hidden="true"><Play size={22} /></span>
+        <figcaption>{title}</figcaption>
+      </div>
+    </figure>
+  );
+}
+
 function App({ isThankYouEntry = false }: { isThankYouEntry?: boolean }) {
   const [isFormOpen, setIsFormOpen] = useState(false);
   const [isThankYou] = useState<boolean>(isThankYouEntry);
-
-  useEffect(() => {
-    const scrollToHashTarget = (): void => {
-      const targetId = window.location.hash.slice(1);
-      if (!targetId) return;
-      const target = document.getElementById(targetId);
-      if (!target) return;
-      target.scrollIntoView({ behavior: 'smooth', block: 'start' });
-    };
-
-    const frameId = window.requestAnimationFrame(scrollToHashTarget);
-    window.addEventListener('hashchange', scrollToHashTarget);
-    return () => {
-      window.cancelAnimationFrame(frameId);
-      window.removeEventListener('hashchange', scrollToHashTarget);
-    };
-  }, []);
 
   const openForm = (): void => setIsFormOpen(true);
   const closeForm = (): void => setIsFormOpen(false);
@@ -272,38 +257,46 @@ function App({ isThankYouEntry = false }: { isThankYouEntry?: boolean }) {
     <div className="page" id="top">
       <header className="site-header">
         <div className="shell header-inner">
-          <Logo />
-          <div className="header-meta">
-            <span>Психологическая помощь онлайн</span>
-            <MessengerButtons compact />
-          </div>
+          <a className="brand" href="#top" aria-label="Олег Разбойников — маркетолог для психологов">
+            <span className="brand-mark">
+              <img src={lotusImage} alt="Логотип" />
+            </span>
+            <span className="brand-copy">
+              <strong>Олег Разбойников</strong>
+              <small>Маркетолог для психологов</small>
+            </span>
+          </a>
+          <button className="button button-ghost header-cta" type="button" onClick={openForm}>
+            Бесплатный разбор
+          </button>
         </div>
       </header>
 
       <main>
-        <section className="hero section-lavender">
-          <div className="hero-orb hero-orb-left" />
-          <div className="hero-orb hero-orb-right" />
+        <section className="section hero">
           <div className="shell hero-grid">
             <div className="hero-copy">
-              <h1>Психолог после измены <span>— онлайн</span></h1>
+              <h1>Помогу психологу набрать <span>10 клиентов</span> в длительную терапию за 30 дней</h1>
               <p className="hero-lead">
-                Поможем справиться с болью предательства, разобраться в своих чувствах и понять, как жить дальше.
+                Подберём способы привлечения клиентов под вашу специализацию: реклама, Reels и воронки записи на консультацию.
               </p>
+              <button className="button button-primary" type="button" onClick={openForm}>
+                Записаться на бесплатный разбор
+                <Send size={16} strokeWidth={1.8} />
+              </button>
               <ul className="hero-list">
-                <li><Check size={15} /> Онлайн · 60 минут</li>
-                <li><Check size={15} /> Стоимость консультации — 1 500 ₽</li>
-                <li><Check size={15} /> Не почувствуете пользы — вернём деньги</li>
+                <li><Check size={15} /> Бесплатный индивидуальный разбор</li>
+                <li><Check size={15} /> Реклама, Reels и воронки записи</li>
+                <li><Check size={15} /> План привлечения под вашу специализацию</li>
               </ul>
-              <BookingButton onOpen={openForm} />
             </div>
             <div className="hero-visual">
               <div className="image-frame hero-frame">
-                <img src={heroImage} alt="Женщина задумалась у окна" />
+                <img src={heroImage} alt="Олег Разбойников, маркетолог для психологов" />
               </div>
-              <div className="image-note">
-                <span className="note-dot" />
-                <span>Здесь можно быть собой</span>
+              <div className="hero-caption">
+                <strong>Олег Разбойников</strong>
+                <span>Маркетолог для психологов</span>
               </div>
             </div>
           </div>
@@ -313,7 +306,7 @@ function App({ isThankYouEntry = false }: { isThankYouEntry?: boolean }) {
           <div className="shell narrow-shell">
             <div className="section-heading centered">
               <h2>Узнаёте себя?</h2>
-              <p>Даже если внешне всё продолжается как обычно, внутри может быть очень много боли, вопросов и одиночества.</p>
+              <p>Чаще всего психологи сталкиваются со следующими ситуациями:</p>
             </div>
             <div className="pain-grid">
               {painPoints.map((point, index) => (
@@ -323,126 +316,117 @@ function App({ isThankYouEntry = false }: { isThankYouEntry?: boolean }) {
                 </div>
               ))}
             </div>
-            <p className="section-footnote">Даже если измена произошла давно, боль и переживания могут сохраняться долгое время.</p>
+            <p className="section-footnote">
+              Помогу выстроить понятную и предсказуемую систему привлечения клиентов, чтобы вы могли планировать количество записей и свою загрузку на месяц, два и три вперёд.
+            </p>
           </div>
         </section>
 
-        <section className="section section-soft reason-section" id="pochemu-tyazhelo">
+        <section className="section section-soft reason-section">
           <div className="shell narrow-shell text-shell">
-            <h2>Почему после измены так тяжело?</h2>
+            <h2>Почему продвижение не приносит желаемого результата?</h2>
             <div className="reason-copy">
-              <p>Измена разрушает не только доверие к близкому человеку, но и привычное ощущение безопасности в отношениях.</p>
-              <p>Вы можете снова и снова возвращаться мыслями к произошедшему, искать причины измены и сомневаться в себе.</p>
-              <p>Особенно трудно, когда не понимаешь, стоит ли сохранять отношения или пора отпустить их.</p>
-              <p>Иногда самостоятельно справиться с этими переживаниями бывает трудно.</p>
+              <p>Можно вести социальные сети, запускать рекламу или получать рекомендации, но без общей системы сложно понять, что действительно приводит к обращениям и записям.</p>
+              <p>Важно объединить позиционирование, психологические запросы аудитории, источники привлечения и воронку записи на консультацию в единую систему.</p>
             </div>
           </div>
         </section>
 
-        <section className="section section-white support-section" id="chem-pomozhet">
-          <div className="shell narrow-shell">
-            <div className="section-heading centered">
-              <h2>Чем поможет психолог?</h2>
-            </div>
-            <div className="support-list">
-              {supportPoints.map((point, index) => (
-                <div className="support-row" key={point}>
-                  <span className="support-index">0{index + 1}</span>
-                  <span>{point}</span>
-                </div>
-              ))}
-            </div>
-          </div>
-        </section>
-
-        <section className="section section-lavender process-section" id="kak-prohodit">
+        <section className="section section-white support-section">
           <div className="shell">
-            <div className="section-heading centered process-heading">
-              <h2>Как проходит<br />консультация?</h2>
+            <div className="section-heading centered">
+              <h2>Чем я могу вам помочь?</h2>
             </div>
-            <div className="process-grid">
-              {steps.map(({ title, text }, index) => (
-                <article className="process-card" key={title}>
-                  <div className="process-topline">
-                    <span>0{index + 1}</span>
-                  </div>
-                  <h3>{title}</h3>
+            <div className="help-grid">
+              {helpPoints.map(({ icon: Icon, text }) => (
+                <article className="help-card" key={text}>
+                  <span className="help-icon"><Icon size={20} strokeWidth={1.7} /></span>
                   <p>{text}</p>
                 </article>
               ))}
             </div>
-            <div className="center-button"><BookingButton onOpen={openForm} /></div>
           </div>
         </section>
 
-        <section className="section section-white about-section" id="prostranstvo">
-          <div className="shell about-grid">
-            <div className="image-frame about-frame">
-              <img src={spaceImage} alt="Спокойное пространство для разговора" />
-              <div className="frame-caption"><span /> онлайн-консультации из любой точки</div>
+        <section className="section section-soft ways-section">
+          <div className="shell">
+            <div className="section-heading centered">
+              <h2>Как будем привлекать клиентов</h2>
+              <p>Для привлечения клиентов необязательно иметь раскрученные социальные сети или собственный сайт.</p>
             </div>
-            <div className="about-copy">
-              <h2>Пространство<br />психологии</h2>
-              <p>Мы помогаем людям получать психологическую поддержку, когда в жизни происходят сложные события.</p>
-              <p>Вы можете открыто говорить о своих чувствах и переживаниях без страха осуждения.</p>
-              <p className="about-important-title">Что важно в нашей работе</p>
-              <ul className="about-list">
-                <li>Индивидуальный подбор психолога под вашу ситуацию.</li>
-                <li>Конфиденциальность консультаций.</li>
-                <li>Бережное отношение без осуждения.</li>
-                <li>Профессиональная психологическая помощь.</li>
-                <li>Вы можете начать с разговора о том, что чувствуете сейчас.</li>
-              </ul>
+            <div className="ways-grid">
+              <article className="way-card">
+                <span className="way-tag">Если у вас есть свои ресурсы</span>
+                <h3>Работаем с вашими ресурсами</h3>
+                <p>Используем ваши социальные сети и сайты, выстраиваем воронки привлечения клиентов через платные и бесплатные источники продвижения.</p>
+              </article>
+              <article className="way-card way-card--alt">
+                <span className="way-tag">Если у вас нет своих ресурсов</span>
+                <h3>Приводим готовые заявки</h3>
+                <p>Используем мои действующие психологические сообщества и посадочные страницы. Я организую привлечение клиентов и передаю вам готовые заявки на платные консультации.</p>
+              </article>
+            </div>
+            <p className="ways-note">
+              При необходимости можем объединить оба варианта, чтобы увеличить количество записей и быстрее выйти на желаемый результат.
+            </p>
+          </div>
+        </section>
+
+        <section className="section section-white results-section">
+          <div className="shell">
+            <div className="section-heading centered">
+              <h2>Результаты работы с психологами</h2>
+            </div>
+            <div className="results-grid">
+              <article className="result-card">
+                <span className="result-term">За первые 14 дней</span>
+                <p className="result-number">5 <span>клиентов</span></p>
+                <p className="result-text">Пришли на первую платную консультацию, из них четверо продолжили длительную терапию.</p>
+              </article>
+              <article className="result-card result-card--accent">
+                <span className="result-term">За 30 дней</span>
+                <p className="result-number"><span className="result-badge"><CalendarCheck size={20} /> Запись закрыта</span></p>
+                <p className="result-text">Психолог набрала необходимое количество клиентов, сформировала очередь и получила возможность выбирать, с кем работать.</p>
+              </article>
+            </div>
+            <div className="testimonials-head">
+              <h3>Видеоотзывы психологов</h3>
+            </div>
+            <div className="testimonials-grid">
+              <VideoTestimonial title="Отзыв психолога" />
+              <VideoTestimonial title="Отзыв психолога" />
             </div>
           </div>
         </section>
 
-        <section className="section price-section section-lavender-strong" id="stoimost">
-          <div className="shell price-layout">
-            <div className="price-card">
-              <div className="price">1 500 <span>₽</span></div>
-              <p className="price-description">Индивидуальная онлайн-консультация<br />с психологом</p>
-              <div className="price-divider" />
-              <div className="price-details">
-                <span><Clock3 size={16} /> Продолжительность — 60 минут.</span>
-              </div>
-              <BookingButton onOpen={openForm} />
+        <section className="section section-lavender-strong cta-section" id="besplatnyy-razbor">
+          <div className="shell narrow-shell cta-inner">
+            <div className="section-heading centered">
+              <h2>Запишитесь на бесплатный разбор</h2>
+              <p>
+                На индивидуальном разборе мы обсудим вашу текущую ситуацию и определим, каким способом можно привлечь клиентов именно в вашу психологическую практику.
+              </p>
             </div>
-            <div className="guarantee">
-              <ShieldCheck size={18} />
-              <div><strong>Гарантия возврата денег</strong><span>Если после консультации вы почувствуете, что она не была для вас полезной, мы вернём стоимость консультации.</span></div>
+            <div className="cta-body">
+              <p>Разберём вашу специализацию, имеющиеся ресурсы и финансовые возможности. Определим, с чего стоит начать и какие источники привлечения клиентов наиболее перспективны для вас.</p>
+              <p className="cta-price"><Sparkles size={18} /> Стоимость: бесплатно.</p>
+              <button className="button button-primary" type="button" onClick={openForm}>
+                Записаться на бесплатный разбор
+                <Send size={16} strokeWidth={1.8} />
+              </button>
             </div>
           </div>
         </section>
 
-        <section className="section section-white booking-section" id="kak-zapisatsya">
+        <section className="section section-white faq-section">
           <div className="shell narrow-shell">
             <div className="section-heading centered">
-              <h2>Как записаться на<br />консультацию?</h2>
+              <h2>Часто задаваемые вопросы</h2>
             </div>
-            <div className="booking-grid">
-              {bookingSteps.map(({ number, title, text }) => (
-                <article className="booking-card" key={number}>
-                  <span className="booking-number">{number}</span>
-                  <h3>{title}</h3>
-                  <p>{text}</p>
-                </article>
+            <div className="faq-list">
+              {faqItems.map((item) => (
+                <FaqItem key={item.question} question={item.question} answer={item.answer} />
               ))}
-            </div>
-            <div className="center-button"><BookingButton onOpen={openForm} /></div>
-          </div>
-        </section>
-
-        <section className="closing-section" id="ne-v-odinochku">
-          <div className="closing-orb" />
-          <div className="shell closing-grid">
-            <div className="closing-copy">
-              <h2>Необязательно<br />переживать измену<br />в одиночку</h2>
-              <p>Если вам трудно справиться с болью предательства, восстановить доверие или понять, как жить дальше, вы можете обратиться за профессиональной психологической поддержкой.</p>
-              <button className="button button-light" type="button" onClick={openForm}>Записаться на консультацию <ArrowRight size={16} /></button>
-            </div>
-            <div className="image-frame closing-frame">
-              <img src={closingImage} alt="Спокойная прогулка в осеннем парке" />
             </div>
           </div>
         </section>
@@ -450,23 +434,33 @@ function App({ isThankYouEntry = false }: { isThankYouEntry?: boolean }) {
 
       <footer className="site-footer">
         <div className="shell footer-inner">
-          <Logo />
-          <span>Психологическая помощь онлайн</span>
-          <MessengerButtons />
+          <div className="footer-brand">
+            <strong>Олег Разбойников</strong>
+            <span>Маркетолог для психологов</span>
+          </div>
+          <div className="footer-links">
+            <a href="https://t.me/prostranstvo_psihologii" target="_blank" rel="noopener noreferrer">Telegram</a>
+            <a href="https://max.ru/u/f9LHodD0cOIKokIuWjhsXc-0eFyenee1irAqLiCcWJU3FF1zKLVIGgjhuHE" target="_blank" rel="noopener noreferrer">MAX</a>
+          </div>
+          <div className="footer-legal">
+            <a href="#top" onClick={(e) => e.preventDefault()}>Политика конфиденциальности</a>
+            <a href="#top" onClick={(e) => e.preventDefault()}>Договор оферты</a>
+          </div>
         </div>
       </footer>
+
       {isFormOpen && <ContactForm onClose={closeForm} onSubmitted={handleSubmitted} />}
       <button
         className={`button button-primary desktop-floating-cta${isFormOpen ? ' is-hidden' : ''}`}
         type="button"
         onClick={openForm}
       >
-        Записаться на консультацию
-        <ArrowRight size={17} strokeWidth={1.8} />
+        Записаться на бесплатный разбор
+        <Send size={16} strokeWidth={1.8} />
       </button>
       <div className={`mobile-action-bar${isFormOpen ? ' is-hidden' : ''}`} aria-hidden={isFormOpen}>
         <button className="mobile-bar-booking" type="button" onClick={openForm}>
-          Записаться на консультацию
+          Бесплатный разбор
         </button>
         <a
           className="mobile-bar-max"
