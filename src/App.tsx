@@ -163,6 +163,8 @@ function ContactForm({ onClose, onSubmitted }: { onClose: () => void; onSubmitte
             contactMethod,
             comment: request.comment ?? '',
           }),
+        }).then((response) => {
+          if (!response.ok) throw new Error('Telegram notification failed');
         }),
         new Promise<void>((resolve) => setTimeout(resolve, 4000)),
       ]);
