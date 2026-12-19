@@ -306,10 +306,6 @@ function App({ isThankYouEntry = false }: { isThankYouEntry?: boolean }) {
               <div className="image-frame hero-frame">
                 <img src={heroImage} alt="Олег Разбойников, маркетолог для психологов" />
               </div>
-              <div className="hero-caption">
-                <strong>Олег Разбойников</strong>
-                <span>Маркетолог для психологов</span>
-              </div>
             </div>
           </div>
         </section>
