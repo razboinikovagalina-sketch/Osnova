@@ -1,4 +1,4 @@
-import { ChangeEvent, FormEvent, MouseEvent, useState } from 'react';
+import { ChangeEvent, FormEvent, MouseEvent, useEffect, useRef, useState } from 'react';
 import { supabase } from '@/lib/supabase';
 import {
   Check,
@@ -284,7 +284,21 @@ function VideoTestimonial({ name, videoId, coverImage, instagram }: { name: stri
 
 function App({ isThankYouEntry = false }: { isThankYouEntry?: boolean }) {
   const [isFormOpen, setIsFormOpen] = useState(false);
+  const [isMobileActionVisible, setIsMobileActionVisible] = useState(false);
   const [isThankYou] = useState<boolean>(isThankYouEntry);
+  const heroRef = useRef<HTMLElement | null>(null);
+
+  useEffect(() => {
+    const heroSection = heroRef.current;
+    if (!heroSection) return;
+
+    const observer = new IntersectionObserver(([entry]) => {
+      setIsMobileActionVisible(!entry.isIntersecting);
+    }, { threshold: 0.1 });
+
+    observer.observe(heroSection);
+    return () => observer.disconnect();
+  }, []);
 
   const openForm = (): void => setIsFormOpen(true);
   const closeForm = (): void => setIsFormOpen(false);
@@ -337,7 +351,7 @@ function App({ isThankYouEntry = false }: { isThankYouEntry?: boolean }) {
       </header>
 
       <main>
-        <section className="section hero">
+        <section ref={heroRef} className="section hero">
           <div className="shell hero-grid">
             <div className="hero-copy">
               <h1>Помогу психологу набрать <span>10 клиентов</span> в длительную терапию за 30 дней</h1>
@@ -477,7 +491,7 @@ function App({ isThankYouEntry = false }: { isThankYouEntry?: boolean }) {
         Записаться на бесплатный разбор
         <Send size={16} strokeWidth={1.8} />
       </button>
-      <div className={`mobile-action-bar${isFormOpen ? ' is-hidden' : ''}`} aria-hidden={isFormOpen}>
+      <div className={`mobile-action-bar${isFormOpen || !isMobileActionVisible ? ' is-hidden' : ''}`} aria-hidden={isFormOpen || !isMobileActionVisible}>
         <button className="mobile-bar-booking" type="button" onClick={openForm}>
           Бесплатный разбор
         </button>
