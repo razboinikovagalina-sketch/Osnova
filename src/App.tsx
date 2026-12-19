@@ -435,7 +435,7 @@ function App({ isThankYouEntry = false }: { isThankYouEntry?: boolean }) {
               Обсудим вашу специализацию, сколько клиентов вам необходимо, как я могу их привлечь, в какие сроки и какой бюджет для этого потребуется.</p>
               <p className="cta-free">Бесплатно. Без обязательств.</p>
               <button className="button button-primary" type="button" onClick={openForm}>
-                Договориться о звонке
+                Записаться на бесплатный разбор
                 <Send size={16} strokeWidth={1.8} />
               </button>
             </div>
