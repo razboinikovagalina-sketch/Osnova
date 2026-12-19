@@ -14,12 +14,12 @@
 ## Visual design & UX direction
 
 - Modern, minimalist, airy: readable fonts, generous whitespace, compact cards. Mobile-first responsiveness required.
-- Brand green is the accent color; site logo is a flat, minimalist green brain icon in a circular badge in the header (replaced the former lotus icon; old logo file removed).
+- Brand green is the accent color; site logo is a flat, minimalist green brain icon in a circular badge in the header.
 - Structure: hero (headline, one-line benefits phrase, photo without name caption; name/role in site header) → help block with exactly 4 cards → two acquisition-variant cards → results block → free-review CTA → FAQ accordion (collapsed by default) → compact footer with name, contacts, legal docs.
-- Results block is titled «Отзывы психологов о работе со мной» (renamed by user; former «Результаты работы с психологами» and stat cards «За первые 14 дней» / «За 30 дней» removed). Block now contains only the three video testimonial cards, no intermediate subheading.
-- Testimonial cards: each pairs a YouTube Shorts embed with a button to that psychologist's Instagram profile. Cover with play button; video plays only on click (never autoplay).
-- Testimonials layout: 3 in a row on desktop; on mobile a horizontal swipe carousel — card ≈80% of screen width so the next card peeks from the right, scroll-snap to card edges, hidden scrollbar.
-- Testimonial order and names (fixed by user): 1 — Екатерина, 2 — Камила, 3 — Айгуль; names shown as captions under videos.
+- Results block is titled «Отзывы психологов о работе со мной» and contains only the three video testimonial cards, no subheading.
+- Testimonial cards: each pairs a YouTube Shorts embed with a button to that psychologist's Instagram profile. Cover with play button; video plays only on click (never autoplay). No name captions under videos (removed per user request) — card = video + Instagram button only.
+- Testimonials layout: 3 in a row on desktop; on mobile a horizontal swipe carousel — card ≈80% of screen width with next card peeking, scroll-snap, hidden scrollbar.
+- Testimonial order (fixed by user): 1 — Екатерина, 2 — Камила, 3 — Айгуль.
 - Instagram buttons are white with an Instagram icon.
 - Help cards use numbered badges 1–4 (green square chip style); grid 2×2 on desktop, stacked on mobile.
 
@@ -27,9 +27,9 @@
 
 - Stack: Vite + React; Supabase backend already integrated — never re-setup, provision, or reconnect it.
 - Existing integrations, DB, analytics, and form submission mechanism are off-limits for changes.
-- Earlier removals (pain-points block, «Почему продвижение…» block, results stat cards) applied with orphaned style cleanup; changes delivered in preview only, never auto-published.
+- Earlier removals (pain-points block, «Почему продвижение…» block, results stat cards, testimonial name captions) applied with orphaned style cleanup; changes delivered in preview only, never auto-published.
 - Hero uses the user-provided photo (`Screenshot_1.png`).
-- Video embeds use user-supplied YouTube Shorts URLs; video → Instagram mapping is fixed by user and must follow the Екатерина → Камила → Айгуль order.
+- Video embeds use user-supplied YouTube Shorts URLs; video → Instagram mapping is fixed (Екатерина → Камила → Айгуль).
 - Brain logo icon was AI-generated to match the site's flat, minimalist style in brand green; header layout/size unchanged.
 - Hard-refresh may be needed if stale preview state persists after server restarts.
 
