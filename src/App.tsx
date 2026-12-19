@@ -396,16 +396,19 @@ function App({ isThankYouEntry = false }: { isThankYouEntry?: boolean }) {
             </div>
             <div className="ways-grid">
               <article className="way-card">
+                <span className="way-variant">Вариант 1</span>
                 <h3>Через ваши площадки</h3>
                 <p>Если у вас есть сайт или социальные сети, используем их для привлечения клиентов и записи на платные консультации.</p>
               </article>
+              <div className="ways-divider" aria-hidden="true"><span>или</span></div>
               <article className="way-card way-card--alt">
+                <span className="way-variant way-variant--alt">Вариант 2</span>
                 <h3>Через мои площадки</h3>
                 <p>Если у вас нет сайта или социальных сетей, привлекаем клиентов через мои действующие психологические сообщества и сайты.</p>
               </article>
             </div>
             <p className="ways-note">
-              При необходимости объединяем оба варианта, чтобы увеличить количество записей на платные консультации.
+              Если нужно больше записей, объединяем оба варианта.
             </p>
           </div>
         </section>

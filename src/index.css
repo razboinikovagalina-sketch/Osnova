@@ -111,9 +111,13 @@ h3 { color: var(--green-900); }
 .help-result b { color: var(--green-600); font-size: 1.18em; }
 
 .ways-section { padding-top: 64px; padding-bottom: 68px; }
-.ways-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; }
-.way-card { padding: 26px 28px; border: 1px solid var(--line); border-radius: 14px; background: #fff; }
+.ways-grid { position: relative; display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; }
+.way-card { display: flex; flex-direction: column; padding: 26px 28px; border: 1px solid var(--line); border-radius: 14px; background: #fff; }
 .way-card--alt { background: var(--green-900); border-color: var(--green-900); }
+.way-variant { align-self: flex-start; margin-bottom: 14px; padding: 5px 12px; border-radius: 999px; background: var(--green-100); color: var(--green-700); font-size: 11px; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase; }
+.way-variant--alt { background: rgba(255, 255, 255, 0.14); color: #d8e5d5; }
+.ways-divider { position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); z-index: 1; width: 52px; height: 52px; display: grid; place-items: center; border-radius: 50%; background: var(--green-600); color: #fff; font-size: 13px; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase; box-shadow: 0 0 0 6px var(--green-100); }
+.ways-divider span { transform: translateY(1px); }
 .way-card h3 { margin-bottom: 10px; font-size: 19px; font-weight: 800; }
 .way-card p { margin: 0; color: var(--muted); font-size: 15px; line-height: 1.65; }
 .way-card--alt h3 { color: #fff; }
@@ -215,6 +219,7 @@ h3 { color: var(--green-900); }
   .help-result { margin-top: 22px; padding: 18px 16px; }
   .help-result strong { font-size: 24px; }
   .ways-grid { grid-template-columns: 1fr; gap: 12px; }
+  .ways-divider { position: static; transform: none; margin: -4px auto; }
   .way-card { padding: 22px 20px; }
   .ways-note { font-size: 14px; }
   .testimonials-grid { display: flex; gap: 12px; overflow-x: auto; scroll-snap-type: x mandatory; margin: 0 -16px; padding: 4px 16px 16px; scrollbar-width: none; }
