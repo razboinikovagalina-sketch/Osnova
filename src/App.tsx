@@ -1,7 +1,6 @@
 import { ChangeEvent, FormEvent, MouseEvent, useState } from 'react';
 import { supabase } from '@/lib/supabase';
 import {
-  CalendarCheck,
   Check,
   ChevronDown,
   Instagram,
@@ -388,22 +387,7 @@ function App({ isThankYouEntry = false }: { isThankYouEntry?: boolean }) {
         <section className="section section-white results-section">
           <div className="shell">
             <div className="section-heading centered">
-              <h2>Результаты работы с психологами</h2>
-            </div>
-            <div className="results-grid">
-              <article className="result-card">
-                <span className="result-term">За первые 14 дней</span>
-                <p className="result-number">5 <span>клиентов</span></p>
-                <p className="result-text">Пришли на первую платную консультацию, из них четверо продолжили длительную терапию.</p>
-              </article>
-              <article className="result-card result-card--accent">
-                <span className="result-term">За 30 дней</span>
-                <p className="result-number"><span className="result-badge"><CalendarCheck size={20} /> Запись закрыта</span></p>
-                <p className="result-text">Психолог набрала необходимое количество клиентов, сформировала очередь и получила возможность выбирать, с кем работать.</p>
-              </article>
-            </div>
-            <div className="testimonials-head">
-              <h3>Видеоотзывы психологов</h3>
+              <h2>Отзывы психологов о работе со мной</h2>
             </div>
             <div className="testimonials-grid">
               {testimonials.map(({ name, videoId, instagram }) => (
