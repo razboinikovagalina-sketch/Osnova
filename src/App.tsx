@@ -406,7 +406,7 @@ function App({ isThankYouEntry = false }: { isThankYouEntry?: boolean }) {
             </div>
             <div className="cta-body">
               <p>Разберём вашу специализацию, имеющиеся ресурсы и финансовые возможности. Определим, с чего стоит начать и какие источники привлечения клиентов наиболее перспективны для вас.</p>
-              <p className="cta-price"><Sparkles size={18} /> Стоимость: бесплатно.</p>
+              <p className="cta-price"><Sparkles size={18} /> Стоимость: <del className="cta-price-old">100$</del> <strong className="cta-price-new">бесплатно</strong></p>
               <button className="button button-primary" type="button" onClick={openForm}>
                 Записаться на бесплатный разбор
                 <Send size={16} strokeWidth={1.8} />
