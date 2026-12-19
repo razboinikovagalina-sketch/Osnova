@@ -44,14 +44,17 @@ const helpPoints = [
 
 const testimonials = [
   {
+    name: 'Екатерина',
     videoId: 'XwFDRPBuOkI',
     instagram: 'https://www.instagram.com/psyholog_katerina_abrosimova/',
   },
   {
+    name: 'Камила',
     videoId: 'wDkvlTMNGLM',
     instagram: 'https://www.instagram.com/kamila_energy.psy?srtk=NDZpbDhhaWwyMW1x',
   },
   {
+    name: 'Айгуль',
     videoId: 'LRpE4ZIa9QM',
     instagram: 'https://www.instagram.com/aigul.psychologist/',
   },
@@ -233,7 +236,7 @@ function ThankYouPage({ onBack }: { onBack: () => void }) {
   );
 }
 
-function VideoTestimonial({ videoId, instagram }: { videoId: string; instagram: string }) {
+function VideoTestimonial({ name, videoId, instagram }: { name: string; videoId: string; instagram: string }) {
   const [isPlaying, setIsPlaying] = useState(false);
 
   return (
@@ -242,7 +245,7 @@ function VideoTestimonial({ videoId, instagram }: { videoId: string; instagram: 
         {isPlaying ? (
           <iframe
             src={`https://www.youtube.com/embed/${videoId}?autoplay=1&rel=0`}
-            title="Видеоотзыв психолога"
+            title={`Видеоотзыв: ${name}`}
             allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
             allowFullScreen
           />
@@ -250,7 +253,7 @@ function VideoTestimonial({ videoId, instagram }: { videoId: string; instagram: 
           <>
             <img
               src={`https://i.ytimg.com/vi/${videoId}/hqdefault.jpg`}
-              alt="Видеоотзыв психолога"
+              alt={`Видеоотзыв: ${name}`}
               loading="lazy"
             />
             <button
@@ -273,7 +276,7 @@ function VideoTestimonial({ videoId, instagram }: { videoId: string; instagram: 
           Instagram психолога
         </a>
       </div>
-      <figcaption>Отзыв психолога</figcaption>
+      <figcaption>Отзыв: {name}</figcaption>
     </figure>
   );
 }
@@ -403,8 +406,8 @@ function App({ isThankYouEntry = false }: { isThankYouEntry?: boolean }) {
               <h3>Видеоотзывы психологов</h3>
             </div>
             <div className="testimonials-grid">
-              {testimonials.map(({ videoId, instagram }) => (
-                <VideoTestimonial key={videoId} videoId={videoId} instagram={instagram} />
+              {testimonials.map(({ name, videoId, instagram }) => (
+                <VideoTestimonial key={videoId} name={name} videoId={videoId} instagram={instagram} />
               ))}
             </div>
           </div>

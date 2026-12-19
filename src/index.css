@@ -226,7 +226,7 @@ h3 { color: var(--green-900); }
   .testimonials-head h3 { font-size: 19px; }
   .testimonials-grid { display: flex; gap: 12px; overflow-x: auto; scroll-snap-type: x mandatory; margin: 0 -16px; padding: 4px 16px 16px; scrollbar-width: none; }
   .testimonials-grid::-webkit-scrollbar { display: none; }
-  .testimonials-grid .video-card { flex: 0 0 100%; scroll-snap-align: center; }
+  .testimonials-grid .video-card { flex: 0 0 78%; scroll-snap-align: center; }
   .cta-section { padding: 56px 0; }
   .cta-price { font-size: 13px; }
   .faq-question { min-height: 50px; padding: 12px 14px; font-size: 14px; }
