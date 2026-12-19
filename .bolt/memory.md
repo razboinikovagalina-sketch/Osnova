@@ -29,6 +29,7 @@
 - Stack: Vite + React; Supabase backend already integrated — never re-setup, provision, or reconnect it. Existing integrations, DB, analytics, and form submission mechanism are off-limits for changes (notification text content edits are allowed).
 - Telegram notification: function published and working; a real lead confirmed delivery. Notification format: источник, имя, телефон, способ связи, комментарий, дата, страница. Current values: source «1.0 Помогу набрать 10 клиентов за 30 дней», page `https://razboynikov-marketing.ru`; both updated per user and deployed.
 - Form handler checks notification send result instead of always redirecting to the thank-you page.
+- Yandex Metrika: counter replaced on both the main page and thank-you page — old counter (115056069) swapped for the user-supplied counter 115210602 (with webvisor, clickmap, accurateTrackBounce, trackLinks). Build passed.
 - Earlier removals (pain-points block, «Почему продвижение…» block, results stat cards, testimonial name captions) applied with orphaned style cleanup; changes delivered in preview only, never auto-published.
 - Hero uses the user-provided photo (`Screenshot_1.png`).
 - Image optimization pattern: environment lacks `python`/image libs; keep source unmodified, produce optimized WebP copies (~20–28 KB).
@@ -39,6 +40,7 @@
 ## Open questions & assumptions
 
 - Assumes existing Supabase connection settings remain valid (keep config present before server start to avoid a blank-page module-load crash).
+- Old Metrika counter (115056069) fully replaced by 115210602 — assume old ID no longer needed anywhere.
 - Instagram link for testimonial video 2 includes extra query params (`srtk=…`) as supplied — may confirm whether a clean profile URL is intended.
 - Desktop styling of header MAX/Telegram buttons not yet confirmed by user.
 - Brain logo shade/style not yet explicitly confirmed by user.
