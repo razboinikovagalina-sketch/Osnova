@@ -314,7 +314,7 @@ function App({ isThankYouEntry = false }: { isThankYouEntry?: boolean }) {
         <section className="section section-soft ways-section">
           <div className="shell">
             <div className="section-heading centered">
-              <h2>Как будем привлекать клиентов</h2>
+              <h2>Откуда будут приходить клиенты</h2>
               <p>Для привлечения клиентов необязательно иметь раскрученные социальные сети или собственный сайт.</p>
             </div>
             <div className="ways-grid">
