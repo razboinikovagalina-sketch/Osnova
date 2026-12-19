@@ -13,13 +13,12 @@
 
 ## Visual design & UX direction
 
-- Modern, minimalist, airy: readable fonts, generous whitespace, compact cards.
+- Modern, minimalist, airy: readable fonts, generous whitespace, compact cards. Mobile-first responsiveness required.
 - Current structure: hero (headline, one-line benefits phrase, photo without name caption; name/role visible in site header) → help block with exactly 4 cards («Как я выстраиваю привлечение клиентов в длительную терапию») → two acquisition-variant cards (with/without own resources) → results block («Результаты работы с психологами») → free-review CTA → FAQ accordion (collapsed by default) → compact footer with name, contacts, legal docs.
-- Results block now contains three video testimonial cards, each pairing a YouTube Shorts embed with a button linking to that psychologist's Instagram profile. Cards show a cover with play button; video plays only on click (never autoplay).
-- Video card layout: three in a row on desktop, stacked vertically on mobile; Instagram buttons are white with an Instagram icon.
-- Help cards use numbered badges 1–4 (green square chip style reused from former icon plates) instead of icons, per user request; icon imports removed. Grid: 2×2 on desktop, stacked on mobile.
-- Mobile-first responsiveness required.
-- The previously empty video-player-slot section is now filled with real YouTube Shorts links supplied by the user — no longer awaiting video assets.
+- Results block: three video testimonial cards, each pairing a YouTube Shorts embed with a button to that psychologist's Instagram profile. Cover with play button; video plays only on click (never autoplay).
+- Testimonials layout: 3 in a row on desktop; on mobile a horizontal swipe carousel — one card per screen, scroll-snap to card edges, hidden scrollbar.
+- Instagram buttons are white with an Instagram icon.
+- Help cards use numbered badges 1–4 (green square chip style) instead of icons; grid 2×2 on desktop, stacked on mobile.
 
 ## Decisions, constraints & rationale
 
