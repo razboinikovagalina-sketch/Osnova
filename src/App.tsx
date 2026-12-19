@@ -30,14 +30,6 @@ type ContactFormData = {
 
 const heroImage = '/Screenshot_1.png';
 
-const painPoints = [
-  'Клиенты заканчивают терапию, а новые не приходят.',
-  'Сарафанное радио работает непредсказуемо.',
-  'Ведение социальных сетей не приносит желаемого количества клиентов.',
-  'Запуск рекламы не оправдывает ожиданий.',
-  'Непонятно, в какие источники продвижения стоит вкладывать деньги.',
-];
-
 const helpPoints = [
   {
     icon: Compass,
@@ -306,35 +298,6 @@ function App({ isThankYouEntry = false }: { isThankYouEntry?: boolean }) {
               <div className="image-frame hero-frame">
                 <img src={heroImage} alt="Олег Разбойников, маркетолог для психологов" />
               </div>
-            </div>
-          </div>
-        </section>
-
-        <section className="section section-white pain-section" id="uznaete-sebya">
-          <div className="shell narrow-shell">
-            <div className="section-heading centered">
-              <h2>Чаще всего психологи сталкиваются со следующими ситуациями</h2>
-            </div>
-            <div className="pain-grid">
-              {painPoints.map((point, index) => (
-                <div className="pain-card" key={point}>
-                  <span className="card-number">0{index + 1}</span>
-                  <p>{point}</p>
-                </div>
-              ))}
-            </div>
-            <p className="section-footnote">
-              За 30 дней помогу привлечь клиентов на платные консультации с переходом в длительную терапию
-            </p>
-          </div>
-        </section>
-
-        <section className="section section-soft reason-section">
-          <div className="shell narrow-shell text-shell">
-            <h2>Почему продвижение не приносит желаемого результата?</h2>
-            <div className="reason-copy">
-              <p>Можно вести социальные сети, запускать рекламу или получать рекомендации, но без общей системы сложно понять, что действительно приводит к обращениям и записям.</p>
-              <p>Важно объединить позиционирование, психологические запросы аудитории, источники привлечения и воронку записи на консультацию в единую систему.</p>
             </div>
           </div>
         </section>
