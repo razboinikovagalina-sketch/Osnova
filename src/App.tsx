@@ -195,7 +195,7 @@ function ContactForm({ onClose, onSubmitted }: { onClose: () => void; onSubmitte
         <p className="eyebrow">Бесплатный разбор</p>
         <h2 id="contact-form-title">Запись на бесплатный разбор</h2>
         <p className="modal-intro">
-          Оставьте заявку — обсудим вашу ситуацию и способы привлечения клиентов. Стоимость — <strong>бесплатно</strong>.
+          Оставьте заявку — обсудим вашу ситуацию и способы привлечения клиентов.
         </p>
         <form onSubmit={handleSubmit}>
           <fieldset className="contact-fieldset">
