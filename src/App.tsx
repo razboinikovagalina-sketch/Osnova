@@ -57,6 +57,7 @@ const testimonials = [
   {
     name: 'Айгуль',
     videoId: 'LRpE4ZIa9QM',
+    coverImage: '/testimonial-aigul.webp',
     instagram: 'https://www.instagram.com/aigul.psychologist/',
   },
 ];
