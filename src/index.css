@@ -185,7 +185,7 @@ h3 { color: var(--green-900); }
   .shell, .narrow-shell { width: calc(100% - 32px); }
   .site-header { min-height: 60px; }
   .header-cta { display: none; }
-  .hero { padding: 36px 0 52px; }
+  .hero { padding: 12px 0 52px; }
   h1 { margin-bottom: 14px; font-size: 28px; }
   h2 { margin-bottom: 14px; font-size: 24px; }
   .hero-lead { margin-bottom: 20px; font-size: 14.5px; }
