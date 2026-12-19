@@ -355,7 +355,7 @@ function App({ isThankYouEntry = false }: { isThankYouEntry?: boolean }) {
       </header>
 
       <main>
-        <section id="services" className="section hero">
+        <section id="services" ref={heroRef} className="section hero">
           <div className="shell hero-grid">
             <div className="hero-copy">
               <h1>Помогу психологу набрать <span>10 клиентов</span> в длительную терапию за 30 дней</h1>
