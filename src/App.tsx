@@ -51,6 +51,7 @@ const testimonials = [
   {
     name: 'Камила',
     videoId: 'wDkvlTMNGLM',
+    coverImage: '/testimonial-kamila.webp',
     instagram: 'https://www.instagram.com/kamila_energy.psy?srtk=NDZpbDhhaWwyMW1x',
   },
   {
