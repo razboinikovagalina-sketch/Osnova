@@ -23,11 +23,11 @@
 - Stack: Vite + React; Supabase backend, client initialized at startup from a dedicated config file. Connection settings must be present before server start or a blank-page module-load crash occurs (verified via production build).
 - Existing integrations, DB, analytics, and form submission mechanism are off-limits for changes.
 - Page fully rebuilt from the approved 8-block spec; changes delivered in preview only, never auto-published.
-- Used a stock placeholder portrait for Олег since the project lacks his photo; video testimonials section built with player slots but no video files yet — awaiting real assets from the user.
+- Hero now uses the user-provided photo (`Screenshot_1.png`) in place of the earlier stock placeholder portrait; build verified after the swap.
+- Video testimonials section built with player slots but no video files yet — awaiting real assets from the user.
 - Hard-refresh may be needed if stale preview state persists after server restarts.
 
 ## Open questions & assumptions
 
-- Awaiting real photo of Олег to replace the placeholder portrait.
 - Awaiting actual video testimonial files/links to fill the video section.
 - Assumes Supabase connection settings stay valid at build/server start; the blank-page crash may recur if they're missing.

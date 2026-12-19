@@ -28,8 +28,7 @@ type ContactFormData = {
   comment: string;
 };
 
-const heroImage =
-  'https://images.pexels.com/photos/7698738/pexels-photo-7698738.jpeg?auto=compress&cs=tinysrgb&h=1050&w=780';
+const heroImage = '/Screenshot_1.png';
 
 const painPoints = [
   'Клиенты заканчивают терапию, а новые не приходят.',
