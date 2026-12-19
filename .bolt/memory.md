@@ -14,11 +14,12 @@
 ## Visual design & UX direction
 
 - Modern, minimalist, airy: readable fonts, generous whitespace, compact cards. Mobile-first responsiveness required.
-- Current structure: hero (headline, one-line benefits phrase, photo without name caption; name/role visible in site header) → help block with exactly 4 cards («Как я выстраиваю привлечение клиентов в длительную терапию») → two acquisition-variant cards (with/without own resources) → results block («Результаты работы с психологами») → free-review CTA → FAQ accordion (collapsed by default) → compact footer with name, contacts, legal docs.
+- Structure: hero (headline, one-line benefits phrase, photo without name caption; name/role in site header) → help block with exactly 4 cards → two acquisition-variant cards → results block («Результаты работы с психологами») → free-review CTA → FAQ accordion (collapsed by default) → compact footer with name, contacts, legal docs.
 - Results block: three video testimonial cards, each pairing a YouTube Shorts embed with a button to that psychologist's Instagram profile. Cover with play button; video plays only on click (never autoplay).
-- Testimonials layout: 3 in a row on desktop; on mobile a horizontal swipe carousel — one card per screen, scroll-snap to card edges, hidden scrollbar.
+- Testimonials layout: 3 in a row on desktop; on mobile a horizontal swipe carousel — card ≈80% of screen width so the next card peeks from the right, scroll-snap to card edges, hidden scrollbar.
+- Testimonial order and names (fixed by user): 1 — Екатерина, 2 — Камила, 3 — Айгуль; names shown as captions under videos.
 - Instagram buttons are white with an Instagram icon.
-- Help cards use numbered badges 1–4 (green square chip style) instead of icons; grid 2×2 on desktop, stacked on mobile.
+- Help cards use numbered badges 1–4 (green square chip style); grid 2×2 on desktop, stacked on mobile.
 
 ## Decisions, constraints & rationale
 
@@ -26,7 +27,7 @@
 - Existing integrations, DB, analytics, and form submission mechanism are off-limits for changes.
 - Section removals (pain-points block and «Почему продвижение…» block) applied earlier with orphaned style cleanup; changes delivered in preview only, never auto-published.
 - Hero uses the user-provided photo (`Screenshot_1.png`).
-- Video embeds use user-supplied YouTube Shorts URLs; each is paired 1:1 with its Instagram link — mapping (video → Instagram) is fixed by user and should not be reordered.
+- Video embeds use user-supplied YouTube Shorts URLs; video → Instagram mapping is fixed by user and must follow the Екатерина → Камила → Айгуль order.
 - Hard-refresh may be needed if stale preview state persists after server restarts.
 
 ## Open questions & assumptions
