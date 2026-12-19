@@ -96,11 +96,11 @@ const faqItems: { question: string; answer: string }[] = [
 const thankYouImage = '/Задумчивыи_взгляд_у_окна_в_дождь_(1).png';
 const lotusImage = '/brain-logo.webp';
 
-function FaqItem({ question, answer }: { question: string; answer: string }) {
-  const [isOpen, setIsOpen] = useState(false);
+function FaqItem({ question, answer, anchorId }: { question: string; answer: string; anchorId?: string }) {
+  const [isOpen, setIsOpen] = useState(() => anchorId !== undefined && window.location.hash === `#${anchorId}`);
 
   return (
-    <div className={`faq-item${isOpen ? ' is-open' : ''}`}>
+    <div id={anchorId} className={`faq-item${isOpen ? ' is-open' : ''}`}>
       <button className="faq-question" type="button" aria-expanded={isOpen} onClick={() => setIsOpen((v) => !v)}>
         <span>{question}</span>
         <ChevronDown size={20} strokeWidth={1.8} />
@@ -342,7 +342,7 @@ function App({ isThankYouEntry = false }: { isThankYouEntry?: boolean }) {
       </header>
 
       <main>
-        <section ref={heroRef} className="section hero">
+        <section id="services" className="section hero">
           <div className="shell hero-grid">
             <div className="hero-copy">
               <h1>Помогу психологу набрать <span>10 клиентов</span> в длительную терапию за 30 дней</h1>
@@ -365,7 +365,7 @@ function App({ isThankYouEntry = false }: { isThankYouEntry?: boolean }) {
           </div>
         </section>
 
-        <section className="section section-white support-section">
+        <section id="method" className="section section-white support-section">
           <div className="shell">
             <div className="section-heading centered">
               <h2>Почему психологу стоит работать со мной</h2>
@@ -388,7 +388,7 @@ function App({ isThankYouEntry = false }: { isThankYouEntry?: boolean }) {
           </div>
         </section>
 
-        <section className="section section-soft ways-section">
+        <section id="start" className="section section-soft ways-section">
           <div className="shell">
             <div className="section-heading centered">
               <h2>Откуда будут приходить клиенты</h2>
@@ -413,7 +413,7 @@ function App({ isThankYouEntry = false }: { isThankYouEntry?: boolean }) {
           </div>
         </section>
 
-        <section className="section section-white results-section">
+        <section id="reviews" className="section section-white results-section">
           <div className="shell">
             <div className="section-heading centered">
               <h2>Отзывы психологов о работе со мной</h2>
@@ -426,7 +426,7 @@ function App({ isThankYouEntry = false }: { isThankYouEntry?: boolean }) {
           </div>
         </section>
 
-        <section className="section section-lavender-strong cta-section" id="besplatnyy-razbor">
+        <section id="consultation" className="section section-lavender-strong cta-section">
           <div className="shell narrow-shell cta-inner">
             <div className="section-heading centered">
               <h2>Сколько новых клиентов вы готовы принять в ближайший месяц?</h2>
@@ -445,14 +445,19 @@ function App({ isThankYouEntry = false }: { isThankYouEntry?: boolean }) {
           </div>
         </section>
 
-        <section className="section section-white faq-section">
+        <section id="faq" className="section section-white faq-section">
           <div className="shell narrow-shell">
             <div className="section-heading centered">
               <h2>Часто задаваемые вопросы</h2>
             </div>
             <div className="faq-list">
               {faqItems.map((item) => (
-                <FaqItem key={item.question} question={item.question} answer={item.answer} />
+                <FaqItem
+                  key={item.question}
+                  question={item.question}
+                  answer={item.answer}
+                  anchorId={item.question === 'Когда я смогу получить первых клиентов?' ? 'first-clients' : undefined}
+                />
               ))}
             </div>
           </div>
