@@ -21,7 +21,8 @@
 - Custom photo covers for all three testimonials: 1 — Екатерина (`Screenshot_3.png`), 2 — Камила (optimized WebP, vertical composition), 3 — Айгуль (optimized WebP, fixed after user reported it hadn't changed). Order fixed: Екатерина → Камила → Айгуль.
 - Instagram buttons are white with an Instagram icon.
 - Help cards use numbered badges 1–4 (green square chip style); grid 2×2 on desktop, stacked on mobile.
-- CTA block pricing line now shows a struck-through «100$» with «бесплатно» next to it (user-requested decoy-price pattern), integrated into the block's existing style.
+- CTA block pricing line shows a struck-through «100$» with «бесплатно» next to it (user-requested decoy-price pattern).
+- Mobile header now has two round icon buttons (Telegram — dialog with `razboinikov`; Instagram — profile `razboynikov.oleg`), visible only on mobile, hidden on desktop; small enough not to crowd the brain-logo header.
 
 ## Decisions, constraints & rationale
 
@@ -37,5 +38,6 @@
 ## Open questions & assumptions
 
 - Assumes existing Supabase connection settings remain valid; keep config present before server start to avoid a blank-page module-load crash.
-- Instagram link for video 2 includes extra query parameters (`srtk=…`) as supplied by user — kept as-is; may be worth confirming whether the clean profile URL is intended.
+- Instagram link for testimonial video 2 includes extra query parameters (`srtk=…`) as supplied by user — kept as-is; may be worth confirming whether the clean profile URL is intended.
 - Brain logo shade/style (lighter green, more schematic drawing) not yet confirmed by user — awaiting feedback after preview.
+- Exact Telegram dialog URL format for the mobile header button (deep link vs web link) not yet verified with user.
