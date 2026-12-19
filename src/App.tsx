@@ -103,7 +103,7 @@ const faqItems: { question: string; answer: string }[] = [
 ];
 
 const thankYouImage = '/Задумчивыи_взгляд_у_окна_в_дождь_(1).png';
-const lotusImage = '/Зеленыи_профиль_с_цветком_лотоса.png';
+const lotusImage = '/brain-logo.webp';
 
 function FaqItem({ question, answer }: { question: string; answer: string }) {
   const [isOpen, setIsOpen] = useState(false);
