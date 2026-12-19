@@ -23,6 +23,7 @@
 - Help cards use numbered badges 1–4 (green square chip style); grid 2×2 on desktop, stacked on mobile.
 - CTA block pricing line shows struck-through «100$» with «бесплатно» (decoy-price pattern).
 - Header messaging buttons: two round icon+label buttons («MAX» and «Telegram»), shown on mobile and desktop; footer contains the same two buttons. Telegram opens dialog with `razboinikov`.
+- Anchor links (8, for Yandex Direct): `#reviews`, `#services` (hero), `#consultation` and `#budget` (CTA block — user maps two names to it), `#faq`, `#method` («Почему психологу стоит работать со мной»), `#start` («Откуда будут приходить клиенты»), `#first-clients` (specific FAQ question). Scroll offset accounts for fixed header so headings aren't overlapped; deep links open with the target FAQ question auto-expanded and others collapsed. No new visible UI added.
 
 ## Decisions, constraints & rationale
 
@@ -30,6 +31,8 @@
 - Telegram notification: function published and working; a real lead confirmed delivery. Notification format: источник, имя, телефон, способ связи, комментарий, дата, страница. Current values: source «1.0 Помогу набрать 10 клиентов за 30 дней», page `https://razboynikov-marketing.ru`; both updated per user and deployed.
 - Form handler checks notification send result instead of always redirecting to the thank-you page.
 - Yandex Metrika: counter replaced on both the main page and thank-you page — old counter (115056069) swapped for the user-supplied counter 115210602 (with webvisor, clickmap, accurateTrackBounce, trackLinks). Build passed.
+- Site domain: `razboynikov-marketing.ru`; full anchor URLs delivered to user as a ready list for Yandex Direct ads.
+- Anchor work must not alter design, texts, structure, block placement, forms, or counters — enforced and respected.
 - Earlier removals (pain-points block, «Почему продвижение…» block, results stat cards, testimonial name captions) applied with orphaned style cleanup; changes delivered in preview only, never auto-published.
 - Hero uses the user-provided photo (`Screenshot_1.png`).
 - Image optimization pattern: environment lacks `python`/image libs; keep source unmodified, produce optimized WebP copies (~20–28 KB).
@@ -41,6 +44,8 @@
 
 - Assumes existing Supabase connection settings remain valid (keep config present before server start to avoid a blank-page module-load crash).
 - Old Metrika counter (115056069) fully replaced by 115210602 — assume old ID no longer needed anywhere.
+- `#budget` points to the CTA block with the «бюджет звонка» question — no dedicated pricing block exists; mapping not yet explicitly confirmed by user.
 - Instagram link for testimonial video 2 includes extra query params (`srtk=…`) as supplied — may confirm whether a clean profile URL is intended.
 - Desktop styling of header MAX/Telegram buttons not yet confirmed by user.
 - Brain logo shade/style not yet explicitly confirmed by user.
+- Anchor behavior in live (non-preview) environment and Yandex Direct ad acceptance not yet confirmed.
