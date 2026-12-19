@@ -275,7 +275,6 @@ function VideoTestimonial({ name, videoId, instagram }: { name: string; videoId:
           Instagram психолога
         </a>
       </div>
-      <figcaption>Отзыв: {name}</figcaption>
     </figure>
   );
 }
