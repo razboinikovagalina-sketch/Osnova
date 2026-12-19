@@ -1,23 +1,15 @@
 import { ChangeEvent, FormEvent, MouseEvent, useState } from 'react';
 import { supabase } from '@/lib/supabase';
 import {
-  BadgeCheck,
   CalendarCheck,
   Check,
   ChevronDown,
-  ClipboardList,
-  Compass,
-  FileText,
-  Layers,
-  Megaphone,
   MessageCircle,
   Phone,
   Play,
   Send,
   Smartphone,
   Sparkles,
-  Target,
-  Users,
 } from 'lucide-react';
 
 type ContactMethod = 'max' | 'telegram' | 'whatsapp' | 'call';
@@ -32,22 +24,18 @@ const heroImage = '/Screenshot_1.png';
 
 const helpPoints = [
   {
-    icon: Compass,
     title: 'Знаю, с какими запросами чаще всего обращаются к психологам',
     text: 'На основе собственного опыта и результатов рекламных кампаний покажу, на какие психологические консультации сейчас наибольший спрос и за какую помощь люди готовы платить.',
   },
   {
-    icon: Target,
     title: 'Выстраиваю воронку на платные консультации',
     text: 'Вам не придётся проводить бесплатные диагностические встречи, убеждать клиентов и продавать свои услуги. Клиенты записываются сразу на платную консультацию.',
   },
   {
-    icon: Megaphone,
     title: 'Беру привлечение клиентов на себя',
     text: 'Вам не придётся вести социальные сети, снимать видео и ежедневно публиковать контент. Вы проводите консультации — я привлекаю клиентов.',
   },
   {
-    icon: FileText,
     title: 'Использую проверенные методики продвижения',
     text: 'Применяю способы привлечения клиентов, которые уже показали свою эффективность в работе с другими психологами. Это позволяет избежать лишних расходов на рекламные эксперименты.',
   },
@@ -308,9 +296,9 @@ function App({ isThankYouEntry = false }: { isThankYouEntry?: boolean }) {
               <h2>Как я выстраиваю привлечение клиентов в длительную терапию</h2>
             </div>
             <div className="help-grid">
-              {helpPoints.map(({ icon: Icon, title, text }) => (
+              {helpPoints.map(({ title, text }, index) => (
                 <article className="help-card" key={title}>
-                  <span className="help-icon"><Icon size={20} strokeWidth={1.7} /></span>
+                  <span className="help-icon help-number">{index + 1}</span>
                   <h3>{title}</h3>
                   <p>{text}</p>
                 </article>
