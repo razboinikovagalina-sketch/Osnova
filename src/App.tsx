@@ -379,7 +379,7 @@ function App({ isThankYouEntry = false }: { isThankYouEntry?: boolean }) {
         <section className="section section-white support-section">
           <div className="shell">
             <div className="section-heading centered">
-              <h2>Как я выстраиваю привлечение клиентов в длительную терапию для психолога</h2>
+              <h2>Почему психологу стоит работать со мной</h2>
             </div>
             <div className="help-grid">
               {helpPoints.map(({ title, text }, index) => (
