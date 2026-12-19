@@ -311,6 +311,26 @@ function App({ isThankYouEntry = false }: { isThankYouEntry?: boolean }) {
               <small>Маркетолог для психологов</small>
             </span>
           </a>
+          <div className="header-socials" aria-label="Социальные сети">
+            <a
+              className="header-social"
+              href="https://t.me/razboinikov"
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="Написать в Telegram"
+            >
+              <Send size={18} strokeWidth={1.9} />
+            </a>
+            <a
+              className="header-social"
+              href="https://www.instagram.com/razboynikov.oleg/"
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="Instagram Олега Разбойникова"
+            >
+              <Instagram size={18} strokeWidth={1.9} />
+            </a>
+          </div>
         </div>
       </header>
 
