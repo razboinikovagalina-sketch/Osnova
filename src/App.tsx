@@ -311,7 +311,17 @@ function App({ isThankYouEntry = false }: { isThankYouEntry?: boolean }) {
               <small>Маркетолог для психологов</small>
             </span>
           </a>
-          <div className="header-socials" aria-label="Социальные сети">
+          <div className="header-socials" aria-label="Мессенджеры">
+            <a
+              className="header-social"
+              href="https://max.ru/u/f9LHodD0cOIKokIuWjhsXc-0eFyenee1irAqLiCcWJU3FF1zKLVIGgjhuHE"
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="Написать в MAX"
+            >
+              <MessageCircle size={16} strokeWidth={1.9} />
+              <span>MAX</span>
+            </a>
             <a
               className="header-social"
               href="https://t.me/razboinikov"
@@ -319,16 +329,8 @@ function App({ isThankYouEntry = false }: { isThankYouEntry?: boolean }) {
               rel="noopener noreferrer"
               aria-label="Написать в Telegram"
             >
-              <Send size={18} strokeWidth={1.9} />
-            </a>
-            <a
-              className="header-social"
-              href="https://www.instagram.com/razboynikov.oleg/"
-              target="_blank"
-              rel="noopener noreferrer"
-              aria-label="Instagram Олега Разбойникова"
-            >
-              <Instagram size={18} strokeWidth={1.9} />
+              <Send size={16} strokeWidth={1.9} />
+              <span>Telegram</span>
             </a>
           </div>
         </div>
