@@ -384,8 +384,10 @@ function App({ isThankYouEntry = false }: { isThankYouEntry?: boolean }) {
             <div className="help-grid">
               {helpPoints.map(({ title, text }, index) => (
                 <article className="help-card" key={title}>
-                  <span className="help-icon help-number">{index + 1}</span>
-                  <h3>{title}</h3>
+                  <div className="help-card-head">
+                    <span className="help-icon help-number">{index + 1}</span>
+                    <h3>{title}</h3>
+                  </div>
                   <p>{text}</p>
                 </article>
               ))}
