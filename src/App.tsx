@@ -472,8 +472,14 @@ function App({ isThankYouEntry = false }: { isThankYouEntry?: boolean }) {
             <span>Маркетолог для психологов</span>
           </div>
           <div className="footer-links">
-            <a href="https://t.me/prostranstvo_psihologii" target="_blank" rel="noopener noreferrer">Telegram</a>
-            <a href="https://max.ru/u/f9LHodD0cOIKokIuWjhsXc-0eFyenee1irAqLiCcWJU3FF1zKLVIGgjhuHE" target="_blank" rel="noopener noreferrer">MAX</a>
+            <a className="footer-contact-button" href="https://t.me/razboinikov" target="_blank" rel="noopener noreferrer">
+              <Send size={15} />
+              Написать в Telegram
+            </a>
+            <a className="footer-contact-button" href="https://max.ru/u/f9LHodD0cOIKokIuWjhsXc-0eFyenee1irAqLiCcWJU3FF1zKLVIGgjhuHE" target="_blank" rel="noopener noreferrer">
+              <MessageCircle size={15} />
+              Написать в MAX
+            </a>
           </div>
           <div className="footer-legal">
             <a href="#top" onClick={(e) => e.preventDefault()}>Политика конфиденциальности</a>
