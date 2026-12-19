@@ -17,8 +17,8 @@
 - Brand green is the accent color; site logo is a flat, minimalist green brain icon in a circular badge in the header.
 - Structure: hero (headline, one-line benefits phrase, photo without name caption; name/role in site header) → help block with exactly 4 cards → two acquisition-variant cards → results block → free-review CTA → FAQ accordion (collapsed by default) → compact footer with name, contacts, legal docs.
 - Results block is titled «Отзывы психологов о работе со мной» and contains only the three video testimonial cards, no subheading.
-- Testimonial cards: each pairs a YouTube Shorts embed with a button to that psychologist's Instagram profile. Cover with play button; video plays only on click (never autoplay). No name captions under videos (removed per user request) — card = video + Instagram button only.
-- Testimonials layout: 3 in a row on desktop; on mobile a horizontal swipe carousel — card ≈80% of screen width with next card peeking, scroll-snap, hidden scrollbar.
+- Testimonial cards: video embed + button to that psychologist's Instagram profile; video plays only on click (never autoplay). No name captions under videos.
+- Testimonial 1 (Екатерина) now uses a custom photo cover (`Screenshot_3.png`) instead of the YouTube thumbnail; testimonials 2–3 still use YouTube covers.
 - Testimonial order (fixed by user): 1 — Екатерина, 2 — Камила, 3 — Айгуль.
 - Instagram buttons are white with an Instagram icon.
 - Help cards use numbered badges 1–4 (green square chip style); grid 2×2 on desktop, stacked on mobile.
@@ -29,7 +29,8 @@
 - Existing integrations, DB, analytics, and form submission mechanism are off-limits for changes.
 - Earlier removals (pain-points block, «Почему продвижение…» block, results stat cards, testimonial name captions) applied with orphaned style cleanup; changes delivered in preview only, never auto-published.
 - Hero uses the user-provided photo (`Screenshot_1.png`).
-- Video embeds use user-supplied YouTube Shorts URLs; video → Instagram mapping is fixed (Екатерина → Камила → Айгуль).
+- Video → Instagram mapping is fixed (Екатерина → Камила → Айгуль).
+- Image assets: environment lacks `python` (only `python3`, no image library) — custom covers are optimized via available utilities. Екатерина's cover optimized from ~1.2 MB source to ~28 KB WebP; original file kept unmodified.
 - Brain logo icon was AI-generated to match the site's flat, minimalist style in brand green; header layout/size unchanged.
 - Hard-refresh may be needed if stale preview state persists after server restarts.
 
@@ -38,3 +39,4 @@
 - Assumes existing Supabase connection settings remain valid; keep config present before server start to avoid a blank-page module-load crash.
 - Instagram link for video 2 includes extra query parameters (`srtk=…`) as supplied by user — kept as-is; may be worth confirming whether the clean profile URL is intended.
 - Brain logo shade/style (lighter green, more schematic drawing) not yet confirmed by user — awaiting feedback after preview.
+- Whether custom photo covers should eventually replace YouTube thumbnails for Камила and Айгуль is unknown.
