@@ -292,7 +292,7 @@ function App({ isThankYouEntry = false }: { isThankYouEntry?: boolean }) {
             <div className="hero-copy">
               <h1>Помогу психологу набрать <span>10 клиентов</span> в длительную терапию за 30 дней</h1>
               <p className="hero-lead">
-                Подберём способы привлечения клиентов под вашу специализацию: реклама, Reels и воронки записи на консультацию.
+                Вы ведёте консультации — я привлекаю клиентов.
               </p>
               <button className="button button-primary" type="button" onClick={openForm}>
                 Записаться на бесплатный разбор
