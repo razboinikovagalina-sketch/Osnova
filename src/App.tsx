@@ -311,9 +311,6 @@ function App({ isThankYouEntry = false }: { isThankYouEntry?: boolean }) {
               <small>Маркетолог для психологов</small>
             </span>
           </a>
-          <button className="button button-ghost header-cta" type="button" onClick={openForm}>
-            Бесплатный разбор
-          </button>
         </div>
       </header>
 
