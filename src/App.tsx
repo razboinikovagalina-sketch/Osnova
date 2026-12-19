@@ -45,6 +45,7 @@ const testimonials = [
   {
     name: 'Екатерина',
     videoId: 'XwFDRPBuOkI',
+    coverImage: '/testimonial-ekaterina.webp',
     instagram: 'https://www.instagram.com/psyholog_katerina_abrosimova/',
   },
   {
@@ -235,7 +236,7 @@ function ThankYouPage({ onBack }: { onBack: () => void }) {
   );
 }
 
-function VideoTestimonial({ name, videoId, instagram }: { name: string; videoId: string; instagram: string }) {
+function VideoTestimonial({ name, videoId, coverImage, instagram }: { name: string; videoId: string; coverImage?: string; instagram: string }) {
   const [isPlaying, setIsPlaying] = useState(false);
 
   return (
@@ -251,7 +252,7 @@ function VideoTestimonial({ name, videoId, instagram }: { name: string; videoId:
         ) : (
           <>
             <img
-              src={`https://i.ytimg.com/vi/${videoId}/hqdefault.jpg`}
+              src={coverImage ?? `https://i.ytimg.com/vi/${videoId}/hqdefault.jpg`}
               alt={`Видеоотзыв: ${name}`}
               loading="lazy"
             />
@@ -389,8 +390,8 @@ function App({ isThankYouEntry = false }: { isThankYouEntry?: boolean }) {
               <h2>Отзывы психологов о работе со мной</h2>
             </div>
             <div className="testimonials-grid">
-              {testimonials.map(({ name, videoId, instagram }) => (
-                <VideoTestimonial key={videoId} name={name} videoId={videoId} instagram={instagram} />
+              {testimonials.map(({ name, videoId, coverImage, instagram }) => (
+                <VideoTestimonial key={videoId} name={name} videoId={videoId} coverImage={coverImage} instagram={instagram} />
               ))}
             </div>
           </div>
