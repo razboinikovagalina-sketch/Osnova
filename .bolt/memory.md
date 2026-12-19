@@ -26,8 +26,9 @@
 
 ## Decisions, constraints & rationale
 
-- Stack: Vite + React; Supabase backend already integrated — never re-setup, provision, or reconnect it. Existing integrations, DB, analytics, and form submission mechanism are off-limits for changes.
-- Telegram notifications: previously blocked because the Telegram function was never published; fixed by publishing the function and verifying it is active. Both required Telegram parameters (bot token on server, destination chat) are configured. No test lead was sent; delivery of real submissions still unverified. Form handler was also fixed to check the notification send result instead of always redirecting to the thank-you page.
+- Stack: Vite + React; Supabase backend already integrated — never re-setup, provision, or reconnect it. Existing integrations, DB, analytics, and form submission mechanism are off-limits for changes (notification text content edits are allowed).
+- Telegram notification: function published and working; a real lead confirmed delivery. Notification format: источник, имя, телефон, способ связи, комментарий, дата, страница. Current values: source «1.0 Помогу набрать 10 клиентов за 30 дней», page `https://razboynikov-marketing.ru`; both updated per user and deployed.
+- Form handler checks notification send result instead of always redirecting to the thank-you page.
 - Earlier removals (pain-points block, «Почему продвижение…» block, results stat cards, testimonial name captions) applied with orphaned style cleanup; changes delivered in preview only, never auto-published.
 - Hero uses the user-provided photo (`Screenshot_1.png`).
 - Image optimization pattern: environment lacks `python`/image libs; keep source unmodified, produce optimized WebP copies (~20–28 KB).
@@ -37,7 +38,7 @@
 
 ## Open questions & assumptions
 
-- Telegram notification delivery needs confirmation via the first real lead (no test submission was sent). Assumes existing Supabase connection settings remain valid (keep config present before server start to avoid a blank-page module-load crash).
+- Assumes existing Supabase connection settings remain valid (keep config present before server start to avoid a blank-page module-load crash).
 - Instagram link for testimonial video 2 includes extra query params (`srtk=…`) as supplied — may confirm whether a clean profile URL is intended.
 - Desktop styling of header MAX/Telegram buttons not yet confirmed by user.
 - Brain logo shade/style not yet explicitly confirmed by user.
