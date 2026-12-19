@@ -18,10 +18,10 @@
 - Structure: hero (headline, one-line benefits phrase, photo without name caption; name/role in site header) → help block with exactly 4 cards → two acquisition-variant cards → results block → free-review CTA → FAQ accordion (collapsed by default) → compact footer with name, contacts, legal docs.
 - Results block is titled «Отзывы психологов о работе со мной» and contains only the three video testimonial cards, no subheading.
 - Testimonial cards: video embed + button to that psychologist's Instagram profile; video plays only on click (never autoplay). No name captions under videos.
-- Custom photo covers now used for all three testimonials: 1 — Екатерина (`Screenshot_3.png`), 2 — Камила (optimized WebP, vertical composition), 3 — Айгуль (optimized WebP, previously YouTube thumbnail, fixed after user reported it hadn't changed).
-- Testimonial order (fixed by user): 1 — Екатерина, 2 — Камила, 3 — Айгуль.
+- Custom photo covers for all three testimonials: 1 — Екатерина (`Screenshot_3.png`), 2 — Камила (optimized WebP, vertical composition), 3 — Айгуль (optimized WebP, fixed after user reported it hadn't changed). Order fixed: Екатерина → Камила → Айгуль.
 - Instagram buttons are white with an Instagram icon.
 - Help cards use numbered badges 1–4 (green square chip style); grid 2×2 on desktop, stacked on mobile.
+- CTA block pricing line now shows a struck-through «100$» with «бесплатно» next to it (user-requested decoy-price pattern), integrated into the block's existing style.
 
 ## Decisions, constraints & rationale
 
@@ -30,7 +30,7 @@
 - Earlier removals (pain-points block, «Почему продвижение…» block, results stat cards, testimonial name captions) applied with orphaned style cleanup; changes delivered in preview only, never auto-published.
 - Hero uses the user-provided photo (`Screenshot_1.png`).
 - Video → Instagram mapping is fixed (Екатерина → Камила → Айгуль).
-- Image assets: environment lacks `python` (only `python3`, no image library) — custom covers are optimized via available utilities. Optimization pattern: source kept unmodified, WebP copy produced (Екатерина ~1.2 MB → ~28 KB; Камила ~1.7 MB → ~24 KB; Айгуль ~1.8 MB → ~20 KB).
+- Image assets: environment lacks `python` (only `python3`, no image library); optimization pattern: keep source unmodified, produce optimized WebP copy (sizes ~20–28 KB).
 - Brain logo icon was AI-generated to match the site's flat, minimalist style in brand green; header layout/size unchanged.
 - Hard-refresh may be needed if stale preview state persists after server restarts — relevant when users report old images still showing.
 
