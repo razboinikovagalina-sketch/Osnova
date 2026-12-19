@@ -4,6 +4,7 @@ import {
   CalendarCheck,
   Check,
   ChevronDown,
+  Instagram,
   MessageCircle,
   Phone,
   Play,
@@ -38,6 +39,21 @@ const helpPoints = [
   {
     title: 'Использую проверенные методики продвижения',
     text: 'Применяю способы привлечения клиентов, которые уже показали свою эффективность в работе с другими психологами. Это позволяет избежать лишних расходов на рекламные эксперименты.',
+  },
+];
+
+const testimonials = [
+  {
+    videoId: 'XwFDRPBuOkI',
+    instagram: 'https://www.instagram.com/psyholog_katerina_abrosimova/',
+  },
+  {
+    videoId: 'wDkvlTMNGLM',
+    instagram: 'https://www.instagram.com/kamila_energy.psy?srtk=NDZpbDhhaWwyMW1x',
+  },
+  {
+    videoId: 'LRpE4ZIa9QM',
+    instagram: 'https://www.instagram.com/aigul.psychologist/',
   },
 ];
 
@@ -217,16 +233,47 @@ function ThankYouPage({ onBack }: { onBack: () => void }) {
   );
 }
 
-function VideoTestimonial({ title }: { title: string }) {
+function VideoTestimonial({ videoId, instagram }: { videoId: string; instagram: string }) {
+  const [isPlaying, setIsPlaying] = useState(false);
+
   return (
     <figure className="video-card">
-      <div className="video-frame" role="group" aria-label={`Видеоотзыв: ${title}`}>
-        <video preload="metadata" controls playsInline>
-          <track kind="captions" />
-        </video>
-        <span className="video-play" aria-hidden="true"><Play size={22} /></span>
-        <figcaption>{title}</figcaption>
+      <div className="video-frame">
+        {isPlaying ? (
+          <iframe
+            src={`https://www.youtube.com/embed/${videoId}?autoplay=1&rel=0`}
+            title="Видеоотзыв психолога"
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+            allowFullScreen
+          />
+        ) : (
+          <>
+            <img
+              src={`https://i.ytimg.com/vi/${videoId}/hqdefault.jpg`}
+              alt="Видеоотзыв психолога"
+              loading="lazy"
+            />
+            <button
+              className="video-play"
+              type="button"
+              aria-label="Смотреть видеоотзыв"
+              onClick={() => setIsPlaying(true)}
+            >
+              <Play size={22} />
+            </button>
+          </>
+        )}
+        <a
+          className="video-instagram"
+          href={instagram}
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          <Instagram size={15} />
+          Instagram психолога
+        </a>
       </div>
+      <figcaption>Отзыв психолога</figcaption>
     </figure>
   );
 }
@@ -356,8 +403,9 @@ function App({ isThankYouEntry = false }: { isThankYouEntry?: boolean }) {
               <h3>Видеоотзывы психологов</h3>
             </div>
             <div className="testimonials-grid">
-              <VideoTestimonial title="Отзыв психолога" />
-              <VideoTestimonial title="Отзыв психолога" />
+              {testimonials.map(({ videoId, instagram }) => (
+                <VideoTestimonial key={videoId} videoId={videoId} instagram={instagram} />
+              ))}
             </div>
           </div>
         </section>
