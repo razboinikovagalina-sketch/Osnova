@@ -23,14 +23,15 @@
 - Help cards use numbered badges 1–4 (green square chip style); grid 2×2 on desktop, stacked on mobile.
 - CTA block pricing line shows struck-through «100$» with «бесплатно» (decoy-price pattern).
 - Header messaging buttons: two round icon+label buttons («MAX» and «Telegram»), shown on mobile and desktop; footer contains the same two buttons. Telegram opens dialog with `razboinikov`.
-- Anchor links (8, for Yandex Direct): `#reviews`, `#services` (hero), `#consultation` and `#budget` (CTA block — user maps two names to it), `#faq`, `#method` («Почему психологу стоит работать со мной»), `#start` («Откуда будут приходить клиенты»), `#first-clients` (specific FAQ question). Scroll offset accounts for fixed header so headings aren't overlapped; deep links open with the target FAQ question auto-expanded and others collapsed. No new visible UI added.
+- Anchor links (8, for Yandex Direct): `#reviews`, `#services` (hero), `#consultation` and `#budget` (CTA block), `#faq`, `#method` («Почему психологу стоит работать со мной»), `#start` («Откуда будут приходить клиенты»), `#first-clients` (specific FAQ question). Scroll offset accounts for fixed header; deep links open with the target FAQ question auto-expanded and others collapsed. No new visible UI added.
+- Anchor fix (in progress): on direct navigation the browser scrolls to the anchor before React renders, landing at the top. Added programmatic scroll-to-anchor after load/render so all 8 deep links resolve correctly.
 
 ## Decisions, constraints & rationale
 
 - Stack: Vite + React; Supabase backend already integrated — never re-setup, provision, or reconnect it. Existing integrations, DB, analytics, and form submission mechanism are off-limits for changes (notification text content edits are allowed).
 - Telegram notification: function published and working; a real lead confirmed delivery. Notification format: источник, имя, телефон, способ связи, комментарий, дата, страница. Current values: source «1.0 Помогу набрать 10 клиентов за 30 дней», page `https://razboynikov-marketing.ru`; both updated per user and deployed.
 - Form handler checks notification send result instead of always redirecting to the thank-you page.
-- Yandex Metrika: counter replaced on both the main page and thank-you page — old counter (115056069) swapped for the user-supplied counter 115210602 (with webvisor, clickmap, accurateTrackBounce, trackLinks). Build passed.
+- Yandex Metrika: counter replaced on main and thank-you pages — old counter (115056069) swapped for user-supplied counter 115210602 (webvisor, clickmap, accurateTrackBounce, trackLinks). Build passed.
 - Site domain: `razboynikov-marketing.ru`; full anchor URLs delivered to user as a ready list for Yandex Direct ads.
 - Anchor work must not alter design, texts, structure, block placement, forms, or counters — enforced and respected.
 - Earlier removals (pain-points block, «Почему продвижение…» block, results stat cards, testimonial name captions) applied with orphaned style cleanup; changes delivered in preview only, never auto-published.
@@ -44,8 +45,8 @@
 
 - Assumes existing Supabase connection settings remain valid (keep config present before server start to avoid a blank-page module-load crash).
 - Old Metrika counter (115056069) fully replaced by 115210602 — assume old ID no longer needed anywhere.
-- `#budget` points to the CTA block with the «бюджет звонка» question — no dedicated pricing block exists; mapping not yet explicitly confirmed by user.
+- `#budget` points to the CTA block («бюджет звонка» question) — no dedicated pricing block exists; mapping not yet explicitly confirmed by user.
 - Instagram link for testimonial video 2 includes extra query params (`srtk=…`) as supplied — may confirm whether a clean profile URL is intended.
 - Desktop styling of header MAX/Telegram buttons not yet confirmed by user.
 - Brain logo shade/style not yet explicitly confirmed by user.
-- Anchor behavior in live (non-preview) environment and Yandex Direct ad acceptance not yet confirmed.
+- Anchor scroll fix: user has not yet confirmed in preview that all deep links land correctly after hard refresh; live-environment behavior and Yandex Direct ad acceptance still unconfirmed.
