@@ -39,11 +39,26 @@ const painPoints = [
 ];
 
 const helpPoints = [
-  { icon: Compass, text: 'Определить перспективные психологические запросы для продвижения.' },
-  { icon: Target, text: 'Подобрать подходящие платные и бесплатные источники привлечения клиентов.' },
-  { icon: FileText, text: 'Создать рекламные материалы, посадочные страницы и воронки.' },
-  { icon: Megaphone, text: 'Организовать привлечение клиентов на платные консультации.' },
-  { icon: Layers, text: 'Выстроить систему продвижения, которой вы сможете управлять в дальнейшем.' },
+  {
+    icon: Compass,
+    title: 'Определяю наиболее востребованные запросы',
+    text: 'На основе опыта продвижения психологов подбираю запросы, с которыми люди чаще всего обращаются за помощью и готовы оплачивать консультации.',
+  },
+  {
+    icon: Target,
+    title: 'Выстраиваю воронку на платные консультации',
+    text: 'Клиенты записываются сразу на платную консультацию. Вам не придётся проводить бесплатные встречи и продавать свои услуги.',
+  },
+  {
+    icon: Megaphone,
+    title: 'Беру привлечение клиентов на себя',
+    text: 'Вам не нужно вести социальные сети, снимать Reels и публиковать Stories. Вы занимаетесь консультациями, я — привлечением клиентов.',
+  },
+  {
+    icon: FileText,
+    title: 'Использую проверенные методики',
+    text: 'Применяю решения, которые уже принесли клиентов другим психологам. Это позволяет сократить расходы на эксперименты с рекламным бюджетом.',
+  },
 ];
 
 const faqItems: { question: string; answer: string }[] = [
@@ -283,11 +298,9 @@ function App({ isThankYouEntry = false }: { isThankYouEntry?: boolean }) {
                 Записаться на бесплатный разбор
                 <Send size={16} strokeWidth={1.8} />
               </button>
-              <ul className="hero-list">
-                <li><Check size={15} /> Бесплатный индивидуальный разбор</li>
-                <li><Check size={15} /> Реклама, Reels и воронки записи</li>
-                <li><Check size={15} /> План привлечения под вашу специализацию</li>
-              </ul>
+              <p className="hero-note">
+                Особенно подходит психологам, которые работают с кризисами в отношениях — разводами, расставаниями, изменами и неопределённостью в отношениях
+              </p>
             </div>
             <div className="hero-visual">
               <div className="image-frame hero-frame">
@@ -304,8 +317,7 @@ function App({ isThankYouEntry = false }: { isThankYouEntry?: boolean }) {
         <section className="section section-white pain-section" id="uznaete-sebya">
           <div className="shell narrow-shell">
             <div className="section-heading centered">
-              <h2>Узнаёте себя?</h2>
-              <p>Чаще всего психологи сталкиваются со следующими ситуациями:</p>
+              <h2>Чаще всего психологи сталкиваются со следующими ситуациями</h2>
             </div>
             <div className="pain-grid">
               {painPoints.map((point, index) => (
@@ -316,7 +328,7 @@ function App({ isThankYouEntry = false }: { isThankYouEntry?: boolean }) {
               ))}
             </div>
             <p className="section-footnote">
-              Помогу выстроить понятную и предсказуемую систему привлечения клиентов, чтобы вы могли планировать количество записей и свою загрузку на месяц, два и три вперёд.
+              За 30 дней помогу привлечь клиентов на платные консультации с переходом в длительную терапию
             </p>
           </div>
         </section>
@@ -334,15 +346,20 @@ function App({ isThankYouEntry = false }: { isThankYouEntry?: boolean }) {
         <section className="section section-white support-section">
           <div className="shell">
             <div className="section-heading centered">
-              <h2>Чем я могу вам помочь?</h2>
+              <h2>Как я выстраиваю привлечение клиентов в длительную терапию</h2>
             </div>
             <div className="help-grid">
-              {helpPoints.map(({ icon: Icon, text }) => (
-                <article className="help-card" key={text}>
+              {helpPoints.map(({ icon: Icon, title, text }) => (
+                <article className="help-card" key={title}>
                   <span className="help-icon"><Icon size={20} strokeWidth={1.7} /></span>
+                  <h3>{title}</h3>
                   <p>{text}</p>
                 </article>
               ))}
+            </div>
+            <div className="help-result">
+              <span>Наша цель на 30 дней</span>
+              <strong><b>10</b> новых клиентов в длительную терапию</strong>
             </div>
           </div>
         </section>

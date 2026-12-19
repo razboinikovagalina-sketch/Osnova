@@ -9,25 +9,26 @@
 ## Brand personality & voice
 
 - Minimalist, concise, businesslike; short meaningful blocks, no fluff.
-- All page copy is fixed by the approved spec — no inventing testimonials, numbers, or extra text; no new content blocks beyond the 8-section structure + footer.
+- Copy driven by user-supplied wording; no inventing testimonials, numbers, or extra content beyond the agreed section structure.
 
 ## Visual design & UX direction
 
 - Modern, minimalist, airy: readable fonts, generous whitespace, compact cards.
-- Structure: hero (headline, subtitle, photo with name caption — no separate "about" block) → pain-point cards ("Узнаёте себя?") → why-promotion-fails → help cards with icons → two acquisition-variant cards (with/without own resources) → results block (14/30-day outcomes, visual emphasis on numbers) → free-review CTA → FAQ accordion (all answers collapsed by default) → compact footer with name, contacts, legal docs.
+- Structure: hero (headline, one-line benefits phrase instead of a list, photo with name caption) → pain-point block (no standalone "Узнаёте себя?" heading; new user-supplied title + closing text) → why-promotion-fails → help block with exactly 4 icon cards → two acquisition-variant cards (with/without own resources) → results block (14/30-day outcomes; goal framed as «Наша цель на 30 дней» / «10 новых клиентов в длительную терапию», the number 10 highlighted in the brand accent color) → free-review CTA → FAQ accordion (all answers collapsed by default) → compact footer with name, contacts, legal docs.
+- Help cards grid: 2×2 on desktop, stacked on mobile.
 - Mobile-first responsiveness required; verified desktop and mobile.
 - Videos must never autoplay; play only on click.
 
 ## Decisions, constraints & rationale
 
-- Stack: Vite + React; Supabase backend, client initialized at startup from a dedicated config file. Connection settings must be present before server start or a blank-page module-load crash occurs (verified via production build).
+- Stack: Vite + React; Supabase backend already integrated — never re-setup, provision, or reconnect it.
 - Existing integrations, DB, analytics, and form submission mechanism are off-limits for changes.
-- Page fully rebuilt from the approved 8-block spec; changes delivered in preview only, never auto-published.
-- Hero now uses the user-provided photo (`Screenshot_1.png`) in place of the earlier stock placeholder portrait; build verified after the swap.
+- Recent edits applied surgically (only hero list → single phrase, second-block headings, help block rebuilt to 4 cards, 30-day goal emphasis); type check and build passed; changes delivered in preview only, never auto-published.
+- Hero uses the user-provided photo (`Screenshot_1.png`) in place of the earlier stock placeholder.
 - Video testimonials section built with player slots but no video files yet — awaiting real assets from the user.
 - Hard-refresh may be needed if stale preview state persists after server restarts.
 
 ## Open questions & assumptions
 
 - Awaiting actual video testimonial files/links to fill the video section.
-- Assumes Supabase connection settings stay valid at build/server start; the blank-page crash may recur if they're missing.
+- Assumes existing Supabase connection settings remain valid; keep config present before server start to avoid a blank-page module-load crash (seen previously in a production build).

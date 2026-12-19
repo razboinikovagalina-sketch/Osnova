@@ -75,9 +75,7 @@ h3 { color: var(--green-900); }
 .hero { padding: 56px 0 64px; }
 .hero-grid { display: grid; grid-template-columns: 1.05fr 0.75fr; align-items: center; gap: 56px; position: relative; z-index: 1; }
 .hero-lead { max-width: 470px; margin-bottom: 26px; color: var(--muted); font-size: 16px; line-height: 1.7; }
-.hero-list { display: grid; gap: 8px; padding: 0; margin: 24px 0 0; list-style: none; color: var(--green-700); font-size: 14px; }
-.hero-list li { display: flex; align-items: center; gap: 9px; }
-.hero-list svg { color: var(--green-500); flex: 0 0 auto; }
+.hero-note { max-width: 500px; margin: 24px 0 0; color: var(--green-700); font-size: 14px; line-height: 1.65; }
 .hero-visual { position: relative; padding: 0 14px 14px 0; }
 .image-frame { overflow: hidden; background: var(--green-100); }
 .image-frame img { width: 100%; height: 100%; object-fit: cover; transition: transform 700ms cubic-bezier(0.2, 0.8, 0.2, 1); }
@@ -111,11 +109,16 @@ h3 { color: var(--green-900); }
 .reason-copy p:last-child { margin-bottom: 0; color: var(--green-700); font-weight: 600; }
 
 .support-section { padding-top: 64px; padding-bottom: 72px; }
-.help-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
-.help-card { padding: 20px 22px; border: 1px solid var(--line); border-radius: 12px; background: #fbfcfa; transition: transform 180ms ease, box-shadow 180ms ease; }
+.help-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; }
+.help-card { min-height: 250px; padding: 20px 22px; border: 1px solid var(--line); border-radius: 12px; background: #fbfcfa; transition: transform 180ms ease, box-shadow 180ms ease; }
 .help-card:hover { transform: translateY(-3px); box-shadow: 0 10px 22px rgba(59, 94, 65, 0.1); }
 .help-icon { display: grid; place-items: center; width: 40px; height: 40px; margin-bottom: 14px; border-radius: 10px; background: var(--green-100); color: var(--green-700); }
+.help-card h3 { margin-bottom: 10px; color: var(--green-900); font-size: 17px; line-height: 1.3; font-weight: 800; }
 .help-card p { margin: 0; color: #4b5750; font-size: 15px; line-height: 1.6; }
+.help-result { display: grid; gap: 6px; max-width: 620px; margin: 28px auto 0; padding: 22px 24px; border: 1px solid var(--green-200); border-radius: 14px; background: var(--green-100); text-align: center; }
+.help-result span { color: var(--green-700); font-size: 13px; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase; }
+.help-result strong { color: var(--green-900); font-size: clamp(24px, 3vw, 34px); line-height: 1.2; font-weight: 800; letter-spacing: -0.03em; }
+.help-result b { color: var(--green-600); font-size: 1.18em; }
 
 .ways-section { padding-top: 64px; padding-bottom: 68px; }
 .ways-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; }
@@ -180,7 +183,7 @@ h3 { color: var(--green-900); }
   .brand strong { font-size: 15px; }
   .header-cta { min-height: 44px; }
   .hero-lead { font-size: 17px; }
-  .hero-list { font-size: 15px; }
+  .hero-note { font-size: 15px; }
   .section-heading > p:last-child { font-size: 16px; }
   .pain-card p { font-size: 16px; }
   .section-footnote { font-size: 16px; }
@@ -214,7 +217,7 @@ h3 { color: var(--green-900); }
   h1 { margin-bottom: 14px; font-size: 28px; }
   h2 { margin-bottom: 14px; font-size: 24px; }
   .hero-lead { margin-bottom: 20px; font-size: 14.5px; }
-  .hero-list { font-size: 13.5px; }
+  .hero-note { margin-top: 20px; font-size: 13.5px; }
   .button { min-height: 44px; padding: 0 18px; font-size: 13px; }
   .hero-frame { height: 340px; box-shadow: 10px 10px 0 var(--green-100); }
   .hero-caption { padding: 10px 13px; }
@@ -231,7 +234,10 @@ h3 { color: var(--green-900); }
   .section-footnote { margin-top: 20px; font-size: 14px; }
   .reason-copy { font-size: 15px; }
   .help-grid { grid-template-columns: 1fr; gap: 10px; }
-  .help-card { padding: 17px 18px; }
+  .help-card { min-height: 0; padding: 17px 18px; }
+  .help-card h3 { font-size: 16px; }
+  .help-result { margin-top: 22px; padding: 18px 16px; }
+  .help-result strong { font-size: 24px; }
   .ways-grid { grid-template-columns: 1fr; gap: 12px; }
   .way-card { padding: 22px 20px; }
   .ways-note { font-size: 14px; }
