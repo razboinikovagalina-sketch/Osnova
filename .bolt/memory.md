@@ -14,6 +14,7 @@
 ## Visual design & UX direction
 
 - Modern, minimalist, airy: readable fonts, generous whitespace, compact cards. Mobile-first responsiveness required.
+- Brand green is the accent color; site logo is a flat, minimalist green brain icon in a circular badge in the header (replaced the former lotus icon; old logo file removed).
 - Structure: hero (headline, one-line benefits phrase, photo without name caption; name/role in site header) → help block with exactly 4 cards → two acquisition-variant cards → results block («Результаты работы с психологами») → free-review CTA → FAQ accordion (collapsed by default) → compact footer with name, contacts, legal docs.
 - Results block: three video testimonial cards, each pairing a YouTube Shorts embed with a button to that psychologist's Instagram profile. Cover with play button; video plays only on click (never autoplay).
 - Testimonials layout: 3 in a row on desktop; on mobile a horizontal swipe carousel — card ≈80% of screen width so the next card peeks from the right, scroll-snap to card edges, hidden scrollbar.
@@ -28,9 +29,11 @@
 - Section removals (pain-points block and «Почему продвижение…» block) applied earlier with orphaned style cleanup; changes delivered in preview only, never auto-published.
 - Hero uses the user-provided photo (`Screenshot_1.png`).
 - Video embeds use user-supplied YouTube Shorts URLs; video → Instagram mapping is fixed by user and must follow the Екатерина → Камила → Айгуль order.
+- Brain logo icon was AI-generated to match the site's flat, minimalist style in brand green; header layout/size unchanged.
 - Hard-refresh may be needed if stale preview state persists after server restarts.
 
 ## Open questions & assumptions
 
 - Assumes existing Supabase connection settings remain valid; keep config present before server start to avoid a blank-page module-load crash.
 - Instagram link for video 2 includes extra query parameters (`srtk=…`) as supplied by user — kept as-is; may be worth confirming whether the clean profile URL is intended.
+- Brain logo shade/style (lighter green, more schematic drawing) not yet confirmed by user — awaiting feedback after preview.
