@@ -137,9 +137,8 @@ h3 { color: var(--green-900); }
 .cta-section .section-heading > p:last-child { color: rgba(255, 255, 255, 0.78); }
 .cta-body { max-width: 560px; margin: 0 auto; }
 .cta-body > p:first-child { margin-bottom: 18px; color: rgba(255, 255, 255, 0.78); font-size: 15px; line-height: 1.7; }
-.cta-price { display: inline-flex; align-items: center; gap: 8px; margin-bottom: 22px !important; padding: 9px 16px; border: 1px solid rgba(255, 255, 255, 0.35); border-radius: 999px; color: #fff; font-size: 14px; font-weight: 800; }
-.cta-price-old { color: rgba(255, 255, 255, 0.68); text-decoration-thickness: 1.5px; }
-.cta-price-new { color: #fff; }
+.cta-callout { color: #fff; font-weight: 800; }
+.cta-free { margin-bottom: 22px !important; color: var(--green-300) !important; font-weight: 800; }
 .cta-body .button { width: 100%; }
 
 .faq-section { padding-top: 64px; padding-bottom: 72px; }
@@ -174,6 +173,8 @@ h3 { color: var(--green-900); }
   .way-card p { font-size: 16px; }
   .ways-note { font-size: 16px; }
   .cta-body > p:first-child { font-size: 16px; }
+  .cta-callout { font-size: 17px; }
+  .cta-free { font-size: 15px; }
   .faq-answer { font-size: 15px; }
   .footer-inner { font-size: 14px; }
   .button { min-height: 52px; padding: 0 26px; font-size: 15px; }
@@ -220,7 +221,6 @@ h3 { color: var(--green-900); }
   .testimonials-grid::-webkit-scrollbar { display: none; }
   .testimonials-grid .video-card { flex: 0 0 78%; scroll-snap-align: center; }
   .cta-section { padding: 56px 0; }
-  .cta-price { font-size: 13px; }
   .faq-question { min-height: 50px; padding: 12px 14px; font-size: 14px; }
   .faq-answer { padding: 0 14px 16px; font-size: 14px; }
   .footer-inner { flex-direction: column; align-items: flex-start; gap: 12px; }

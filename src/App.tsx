@@ -9,7 +9,6 @@ import {
   Play,
   Send,
   Smartphone,
-  Sparkles,
 } from 'lucide-react';
 
 type ContactMethod = 'max' | 'telegram' | 'whatsapp' | 'call';
@@ -427,16 +426,16 @@ function App({ isThankYouEntry = false }: { isThankYouEntry?: boolean }) {
         <section className="section section-lavender-strong cta-section" id="besplatnyy-razbor">
           <div className="shell narrow-shell cta-inner">
             <div className="section-heading centered">
-              <h2>Запишитесь на бесплатный разбор</h2>
-              <p>
-                На индивидуальном разборе мы обсудим вашу текущую ситуацию и определим, каким способом можно привлечь клиентов именно в вашу психологическую практику.
-              </p>
+              <h2>Сколько новых клиентов вы готовы принять в ближайший месяц?</h2>
             </div>
             <div className="cta-body">
-              <p>Разберём вашу специализацию, имеющиеся ресурсы и финансовые возможности. Определим, с чего стоит начать и какие источники привлечения клиентов наиболее перспективны для вас.</p>
-              <p className="cta-price"><Sparkles size={18} /> Стоимость: <del className="cta-price-old">100$</del> <strong className="cta-price-new">бесплатно</strong></p>
+              <p>Можно много рассказывать о продвижении, приводить примеры и обещать результаты.<br />
+              Но если вы действительно заинтересованы в привлечении клиентов на платные консультации и серьёзно настроены развивать свою частную практику — оставьте заявку.</p>
+              <p><strong className="cta-callout">Давайте созвонимся на 10–15 минут.</strong><br />
+              Обсудим вашу специализацию, сколько клиентов вам необходимо, как я могу их привлечь, в какие сроки и какой бюджет для этого потребуется.</p>
+              <p className="cta-free">Бесплатно. Без обязательств.</p>
               <button className="button button-primary" type="button" onClick={openForm}>
-                Записаться на бесплатный разбор
+                Договориться о звонке
                 <Send size={16} strokeWidth={1.8} />
               </button>
             </div>
