@@ -291,6 +291,19 @@ function App({ isThankYouEntry = false }: { isThankYouEntry?: boolean }) {
     return () => observer.disconnect();
   }, []);
 
+  // при прямом переходе по рекламной ссылке якорь ищется до отрисовки страницы —
+  // повторяем прокрутку после монтирования React
+  useEffect(() => {
+    const { hash } = window.location;
+    if (!hash) return;
+    const scrollToAnchor = (): void => {
+      document.getElementById(decodeURIComponent(hash.slice(1)))?.scrollIntoView();
+    };
+    scrollToAnchor();
+    const timeout = window.setTimeout(scrollToAnchor, 200);
+    return () => window.clearTimeout(timeout);
+  }, []);
+
   const openForm = (): void => setIsFormOpen(true);
   const closeForm = (): void => setIsFormOpen(false);
   const handleSubmitted = (): void => {
