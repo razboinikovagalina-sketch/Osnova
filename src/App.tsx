@@ -54,6 +54,12 @@ const testimonials = [
     instagram: 'https://www.instagram.com/kamila_energy.psy?srtk=NDZpbDhhaWwyMW1x',
   },
   {
+    name: 'Виктория',
+    videoId: '7OmLhNgHzjw',
+    coverImage: '/testimonial-viktoriia.webp',
+    instagram: 'https://www.instagram.com/vialviktoriia',
+  },
+  {
     name: 'Айгуль',
     videoId: 'LRpE4ZIa9QM',
     coverImage: '/testimonial-aigul.webp',
