@@ -178,6 +178,7 @@ h3 { color: var(--green-900); }
 
 @media (max-width: 860px) {
   .shell, .narrow-shell { width: min(100% - 40px, 620px); }
+  .header-socials { display: flex; }
   .hero { padding-top: 40px; }
   .hero-grid { grid-template-columns: 1fr; gap: 40px; }
   .hero-visual { max-width: 480px; width: 100%; margin: 0 auto; }
