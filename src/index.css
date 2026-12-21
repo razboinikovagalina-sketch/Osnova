@@ -201,6 +201,8 @@ h3 { color: var(--green-900); }
   .header-socials { gap: 4px; }
   .header-social { min-height: 32px; gap: 4px; padding: 0 6px; font-size: 10px; }
   .header-social svg { width: 15px; height: 15px; }
+  .header-social-instagram { width: 32px; padding: 0; }
+  .header-social-instagram span { display: none; }
   .hero { padding: 12px 0 52px; }
   h1 { margin-bottom: 14px; font-size: 28px; }
   h2 { margin-bottom: 14px; font-size: 24px; }

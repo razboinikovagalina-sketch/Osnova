@@ -356,6 +356,16 @@ function App({ isThankYouEntry = false }: { isThankYouEntry?: boolean }) {
               <Send size={16} strokeWidth={1.9} />
               <span>Telegram</span>
             </a>
+            <a
+              className="header-social header-social-instagram"
+              href="https://www.instagram.com/razboynikov.oleg/"
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="Открыть Instagram"
+            >
+              <Instagram size={16} strokeWidth={1.9} />
+              <span>Instagram</span>
+            </a>
           </div>
         </div>
       </header>
