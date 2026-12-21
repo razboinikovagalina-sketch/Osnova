@@ -458,7 +458,7 @@ function App({ isThankYouEntry = false }: { isThankYouEntry?: boolean }) {
         <section id="consultation" className="section section-lavender-strong cta-section">
           <div className="shell narrow-shell cta-inner">
             <div className="section-heading centered">
-              <h2>Сколько новых клиентов вы готовы принять в ближайший месяц?</h2>
+              <h2>Сколько новых клиентов вы готовы <br className="mobile-heading-break" />принять в ближайший месяц?</h2>
             </div>
             <div className="cta-body">
               <p>Можно бесконечно рассказывать о продвижении, приводить примеры и обещать результаты.<br />
