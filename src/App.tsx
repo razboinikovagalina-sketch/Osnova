@@ -494,10 +494,6 @@ function App({ isThankYouEntry = false }: { isThankYouEntry?: boolean }) {
 
       <footer className="site-footer">
         <div className="shell footer-inner">
-          <div className="footer-brand">
-            <strong>Олег Разбойников</strong>
-            <span>Маркетолог для психологов</span>
-          </div>
           <div className="footer-links">
             <a className="footer-contact-button" href="https://t.me/razboinikov" target="_blank" rel="noopener noreferrer">
               <Send size={15} />
@@ -515,6 +511,10 @@ function App({ isThankYouEntry = false }: { isThankYouEntry?: boolean }) {
           <div className="footer-legal">
             <a href="#top" onClick={(e) => e.preventDefault()}>Политика конфиденциальности</a>
             <a href="#top" onClick={(e) => e.preventDefault()}>Договор оферты</a>
+          </div>
+          <div className="footer-brand">
+            <strong>Олег Разбойников</strong>
+            <span>Маркетолог для психологов</span>
           </div>
         </div>
       </footer>

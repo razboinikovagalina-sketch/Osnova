@@ -159,7 +159,7 @@ h3 { color: var(--green-900); }
 
 .site-footer { padding: 22px 0; background: #1c2b21; color: rgba(255, 255, 255, 0.66); }
 .footer-inner { display: flex; align-items: center; justify-content: space-between; gap: 18px; flex-wrap: wrap; font-size: 13.5px; }
-.footer-brand { display: grid; gap: 2px; }
+.footer-brand { display: grid; gap: 2px; order: -1; }
 .footer-brand strong { color: #fff; font-size: 14px; font-weight: 800; }
 .footer-brand span { font-size: 12px; }
 .footer-links, .footer-legal { display: flex; align-items: center; gap: 14px; }
@@ -245,7 +245,8 @@ h3 { color: var(--green-900); }
   .faq-question { min-height: 50px; padding: 12px 14px; font-size: 15px; }
   .faq-answer { padding: 0 14px 16px; font-size: 15px; }
   .footer-inner { flex-direction: column; align-items: flex-start; gap: 12px; }
-  .footer-legal { flex-wrap: wrap; }
+  .footer-brand { order: 2; }
+  .footer-legal { flex-wrap: wrap; order: 3; }
 }
 
 .modal-backdrop { position: fixed; inset: 0; z-index: 20; overflow-y: auto; display: flex; align-items: flex-start; justify-content: center; padding: 24px 16px 40px; background: rgba(28, 43, 33, 0.45); backdrop-filter: blur(5px); }
