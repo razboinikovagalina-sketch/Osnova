@@ -508,6 +508,10 @@ function App({ isThankYouEntry = false }: { isThankYouEntry?: boolean }) {
               <MessageCircle size={15} />
               Написать в MAX
             </a>
+            <a className="footer-contact-button" href="https://www.instagram.com/razboynikov.oleg/" target="_blank" rel="noopener noreferrer">
+              <Instagram size={15} />
+              Instagram
+            </a>
           </div>
           <div className="footer-legal">
             <a href="#top" onClick={(e) => e.preventDefault()}>Политика конфиденциальности</a>
