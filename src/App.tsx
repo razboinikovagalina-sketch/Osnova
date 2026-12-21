@@ -192,7 +192,6 @@ function ContactForm({ onClose, onSubmitted }: { onClose: () => void; onSubmitte
         <button className="modal-close" type="button" onClick={onClose} aria-label="Закрыть форму">
           <ChevronDown size={22} strokeWidth={1.7} />
         </button>
-        <p className="eyebrow">Бесплатный разбор</p>
         <h2 id="contact-form-title">Запись на бесплатный разбор</h2>
         <p className="modal-intro">
           Оставьте заявку — обсудим вашу ситуацию и способы привлечения клиентов.
