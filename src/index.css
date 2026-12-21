@@ -245,8 +245,9 @@ h3 { color: var(--green-900); }
   .faq-question { min-height: 50px; padding: 12px 14px; font-size: 15px; }
   .faq-answer { padding: 0 14px 16px; font-size: 15px; }
   .footer-inner { flex-direction: column; align-items: flex-start; gap: 12px; }
-  .footer-brand { order: 2; }
-  .footer-legal { flex-wrap: wrap; order: 3; }
+  .footer-brand { order: 0; }
+  .footer-legal { flex-wrap: wrap; order: 1; }
+  .footer-links { order: 2; }
 }
 
 .modal-backdrop { position: fixed; inset: 0; z-index: 20; overflow-y: auto; display: flex; align-items: flex-start; justify-content: center; padding: 24px 16px 40px; background: rgba(28, 43, 33, 0.45); backdrop-filter: blur(5px); }
