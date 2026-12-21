@@ -126,6 +126,7 @@ h3 { color: var(--green-900); }
 .ways-note { max-width: 560px; margin: 22px auto 0; text-align: center; color: var(--green-700); font-size: 16px; line-height: 1.6; }
 
 .results-section { padding-top: 64px; padding-bottom: 72px; }
+.mobile-heading-break { display: none; }
 .testimonials-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
 .video-card { margin: 0; }
 .video-frame { position: relative; display: flex; flex-direction: column; overflow: hidden; border-radius: 14px; background: var(--green-900); box-shadow: 0 12px 28px rgba(36, 56, 42, 0.16); }
@@ -228,6 +229,7 @@ h3 { color: var(--green-900); }
   .ways-divider { position: static; transform: none; margin: -4px auto; }
   .way-card { padding: 22px 20px; }
   .ways-note { font-size: 15px; }
+  .mobile-heading-break { display: inline; }
   .testimonials-grid { display: flex; gap: 12px; overflow-x: auto; scroll-snap-type: x mandatory; margin: 0 -16px; padding: 4px 16px 16px; scrollbar-width: none; }
   .testimonials-grid::-webkit-scrollbar { display: none; }
   .testimonials-grid .video-card { flex: 0 0 78%; scroll-snap-align: center; }

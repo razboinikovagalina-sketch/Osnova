@@ -445,7 +445,7 @@ function App({ isThankYouEntry = false }: { isThankYouEntry?: boolean }) {
         <section id="reviews" className="section section-white results-section">
           <div className="shell">
             <div className="section-heading centered">
-              <h2>Отзывы психологов о работе со мной</h2>
+              <h2>Отзывы психологов о <br className="mobile-heading-break" />работе со мной</h2>
             </div>
             <div className="testimonials-grid">
               {testimonials.map(({ name, videoId, coverImage, instagram }) => (
