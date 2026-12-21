@@ -242,7 +242,10 @@ h3 { color: var(--green-900); }
   .mobile-heading-break { display: inline; }
   .testimonials-grid { display: flex; gap: 12px; overflow-x: auto; scroll-snap-type: x mandatory; margin: 0 -16px; padding: 4px 16px 16px; scrollbar-width: none; }
   .testimonials-grid::-webkit-scrollbar { display: none; }
-  .testimonials-grid .video-card { flex: 0 0 78%; scroll-snap-align: center; }
+  .testimonials-grid .video-card, .testimonials-grid .text-testimonial { flex: 0 0 78%; scroll-snap-align: center; }
+  .testimonials-grid .text-testimonial { gap: 8px; padding: 18px 20px; }
+  .testimonials-grid .text-testimonial h3 { font-size: 16px; }
+  .testimonials-grid .text-testimonial p { font-size: 14.5px; }
   .cta-section { padding: 56px 0; }
   .cta-section h2 { font-size: 20px; }
   .cta-body > p { margin-bottom: 20px; }
