@@ -450,6 +450,13 @@ function App({ isThankYouEntry = false }: { isThankYouEntry?: boolean }) {
               {testimonials.map(({ name, videoId, coverImage, instagram }) => (
                 <VideoTestimonial key={videoId} name={name} videoId={videoId} coverImage={coverImage} instagram={instagram} />
               ))}
+              <article className="text-testimonial">
+                <h3>Почему здесь так мало отзывов?</h3>
+                <p>Я маркетолог и занимаюсь привлечением клиентов в самых разных сферах бизнеса — от продажи мебели до строительных услуг.</p>
+                <p>У меня есть отзывы о работе над другими проектами, но я считаю, что на этом сайте уместно размещать только отзывы психологов.</p>
+                <p>Именно поэтому на данный момент здесь представлено только 4 отзыва.</p>
+                <p className="text-testimonial-accent">А пятым вполне может стать ваш отзыв!</p>
+              </article>
             </div>
           </div>
         </section>
