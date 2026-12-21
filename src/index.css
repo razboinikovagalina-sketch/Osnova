@@ -173,20 +173,22 @@ h3 { color: var(--green-900); }
   .brand strong { font-size: 15px; }
   .cta-inner { text-align: center; }
   .cta-body { margin: 0 auto; }
-  .hero-lead { font-size: 17px; }
-  .hero-note { font-size: 16px; }
-  .section-heading > p:last-child { font-size: 16.5px; }
-  .help-card p { font-size: 16.5px; }
+  .hero-lead { font-size: 18px; }
+  .hero-note { font-size: 17px; }
+  .section-heading > p:last-child { font-size: 17.5px; }
+  .help-card p { font-size: 17.5px; }
   .way-card { padding: 30px 32px; }
-  .way-card h3 { font-size: 20px; }
-  .way-card p { font-size: 16.5px; }
-  .ways-note { font-size: 17px; }
-  .cta-body > p:first-child { font-size: 16.5px; }
-  .cta-callout { font-size: 17px; }
-  .cta-free { font-size: 16px; }
-  .faq-answer { font-size: 16px; }
-  .footer-inner { font-size: 14px; }
-  .button { min-height: 52px; padding: 0 26px; font-size: 15px; }
+  .way-card h3 { font-size: 21px; }
+  .way-card p { font-size: 17.5px; }
+  .ways-note { font-size: 18px; }
+  .cta-body > p:first-child { font-size: 17.5px; }
+  .cta-body > p { font-size: 17.5px; }
+  .cta-callout { font-size: 19px; }
+  .cta-free { font-size: 17.5px; }
+  .faq-question { font-size: 17px; }
+  .faq-answer { font-size: 17px; }
+  .footer-inner { font-size: 14.5px; }
+  .button { min-height: 52px; padding: 0 26px; font-size: 15.5px; }
 }
 
 @media (max-width: 860px) {
