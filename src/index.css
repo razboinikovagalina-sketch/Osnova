@@ -138,10 +138,10 @@ h3 { color: var(--green-900); }
 .video-instagram:hover { background: var(--green-600); color: #fff; }
 
 .cta-section { padding: 72px 0; color: #fff; }
-.cta-inner { text-align: center; }
+.cta-inner { text-align: left; }
 .cta-section h2 { color: #fff; }
 .cta-section .section-heading > p:last-child { color: rgba(255, 255, 255, 0.78); }
-.cta-body { max-width: 560px; margin: 0 auto; }
+.cta-body { max-width: 560px; margin: 0; }
 .cta-body > p { margin-bottom: 20px; }
 .cta-body > p:first-child { margin-bottom: 24px; color: rgba(255, 255, 255, 0.78); font-size: 15.5px; line-height: 1.7; }
 .cta-callout { color: #fff; font-weight: 800; }
@@ -235,6 +235,7 @@ h3 { color: var(--green-900); }
   .testimonials-grid::-webkit-scrollbar { display: none; }
   .testimonials-grid .video-card { flex: 0 0 78%; scroll-snap-align: center; }
   .cta-section { padding: 56px 0; }
+  .cta-section h2 { font-size: 20px; }
   .cta-body > p { margin-bottom: 20px; }
   .cta-body > p:first-child { margin-bottom: 24px; }
   .faq-question { min-height: 50px; padding: 12px 14px; font-size: 15px; }
