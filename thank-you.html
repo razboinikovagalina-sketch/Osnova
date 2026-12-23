@@ -31,6 +31,13 @@
       'https://connect.facebook.net/en_US/fbevents.js');
       fbq('init', '707231511552657');
       fbq('track', 'PageView');
+      if (window.location.search.indexOf('lead=1') !== -1) {
+        history.replaceState(null, '', window.location.pathname);
+        if (!window.sessionStorage.getItem('fbq_lead_sent')) {
+          fbq('track', 'Lead');
+          window.sessionStorage.setItem('fbq_lead_sent', '1');
+        }
+      }
     </script>
     <!-- End Meta Pixel Code -->
   </head>

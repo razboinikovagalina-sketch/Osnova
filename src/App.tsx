@@ -313,7 +313,7 @@ function App({ isThankYouEntry = false }: { isThankYouEntry?: boolean }) {
   const closeForm = (): void => setIsFormOpen(false);
   const handleSubmitted = (): void => {
     setIsFormOpen(false);
-    window.location.assign('/thank-you.html');
+    window.location.assign('/thank-you.html?lead=1');
   };
   const handleBack = (): void => {
     window.location.assign('/');
